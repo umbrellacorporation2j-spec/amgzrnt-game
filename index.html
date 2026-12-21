@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ألعاب أمقزرنت | AMGZRNT GAME</title>
+<meta name="description" content="متجر ألعاب أمقزرنت — حمّل والعب ألعاب PWA على جوالك">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="أمقزرنت">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="store-icon-192.png">
+<link rel="apple-touch-icon" href="store-apple-touch-icon.png">
+<style>
+:root{
+  --accent:#7c3aed; --accent-dark:#5b21b6; --accent-soft:#ede9fe;
+  --bg:#f7f5ff; --surface:#ffffff; --surface-2:#f1edfd;
+  --text:#1e1b2e; --muted:#6f6a85; --line:#e6e1f5;
+  --green:#16a34a; --green-soft:#e8f7ee; --amber:#d97706;
+  --shadow:0 10px 30px rgba(91,33,182,.10);
+  --radius:20px;
+}
+body.dark{
+  --bg:#14101f; --surface:#1f1930; --surface-2:#2a2142;
+  --text:#f4f1ff; --muted:#b3aad0; --line:#342a52;
+  --accent-soft:#2e2150; --green-soft:#17301f;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);
+  overflow:hidden;overscroll-behavior:none;
+  -webkit-user-select:none;user-select:none;
+}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input{font-family:inherit;-webkit-tap-highlight-color:transparent}
+svg{display:block}
+.icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon.fill{fill:currentColor;stroke:none}
+
+/* ===== App frame ===== */
+#app{height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:var(--bg);position:relative}
+header{
+  flex:none;display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:var(--surface);border-bottom:1px solid var(--line);z-index:30;
+}
+.logo{width:42px;height:42px;border-radius:13px;flex:none;box-shadow:var(--shadow)}
+.brand{flex:1;min-width:0}
+.brand b{font-size:18px;display:block;line-height:1.15}
+.brand span{font-size:10px;letter-spacing:2.5px;color:var(--accent);font-weight:700}
+.head-btn{
+  width:42px;height:42px;border-radius:13px;background:var(--surface-2);color:var(--accent-dark);
+  display:grid;place-items:center;transition:transform .15s ease,background .15s ease;
+}
+body.dark .head-btn{color:#c4b5fd}
+.head-btn:active{transform:scale(.92)}
+
+main{flex:1;position:relative;overflow:hidden}
+.page{
+  position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:16px 16px 28px;display:none;scrollbar-width:none;
+}
+.page::-webkit-scrollbar{display:none}
+.page.active{display:block}
+.page.slide-next{animation:slideNext .34s cubic-bezier(.32,.72,.24,1)}
+.page.slide-prev{animation:slidePrev .34s cubic-bezier(.32,.72,.24,1)}
+@keyframes slideNext{from{transform:translateX(-46px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slidePrev{from{transform:translateX(46px);opacity:0}to{transform:translateX(0);opacity:1}}
+body.no-anim .page,body.no-anim .overlay,body.no-anim .sheet,body.no-anim *{animation:none!important;transition:none!important}
+
+/* ===== Search & chips ===== */
+.search{
+  display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:0 14px;height:50px;color:var(--muted);box-shadow:var(--shadow);
+}
+.search input{flex:1;border:none;background:none;font-size:15px;color:var(--text);height:100%}
+.search input:focus{outline:none}
+.search input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:8px;margin:14px -16px 4px;padding:2px 16px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);
+  font-size:13.5px;font-weight:600;color:var(--muted);transition:all .18s ease;
+}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip:active{transform:scale(.95)}
+
+/* ===== Hero ===== */
+.hero{
+  margin-top:14px;border-radius:26px;overflow:hidden;position:relative;color:#fff;
+  background:linear-gradient(150deg,#2a1454 0%,#4c1d95 52%,#7c3aed 100%);
+  box-shadow:0 18px 40px rgba(76,29,149,.35);text-align:right;width:100%;padding:0;
+}
+.hero-art{position:absolute;inset:0;opacity:.9}
+.hero-body{position:relative;padding:20px 18px 18px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;
+}
+.hero h1{font-size:27px;margin:12px 0 6px;line-height:1.25}
+.hero p{font-size:13.5px;line-height:1.75;color:#e9e2ff;max-width:92%}
+.hero-meta{display:flex;gap:14px;margin:14px 0 16px;font-size:12.5px;color:#ddd2ff;flex-wrap:wrap}
+.hero-meta span{display:inline-flex;align-items:center;gap:5px}
+.hero-meta .icon{width:15px;height:15px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:15px;padding:13px 20px;font-size:15px;font-weight:800;
+  transition:transform .15s ease,opacity .15s ease,background .15s ease;
+}
+.btn:active{transform:scale(.96)}
+.btn-white{background:#fff;color:var(--accent-dark)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(124,58,237,.35)}
+.btn-soft{background:var(--accent-soft);color:var(--accent-dark)}
+body.dark .btn-soft{color:#c4b5fd}
+.btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.55;pointer-events:none}
+
+/* ===== Sections & cards ===== */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}
+.sec-head h2{font-size:17px}
+.sec-head span{font-size:12.5px;color:var(--muted)}
+.game-card{
+  width:100%;display:flex;gap:13px;align-items:center;text-align:right;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px;box-shadow:var(--shadow);margin-bottom:12px;transition:transform .15s ease;
+}
+.game-card:active{transform:scale(.985)}
+.game-thumb{width:72px;height:72px;border-radius:18px;flex:none;object-fit:cover}
+.game-info{flex:1;min-width:0}
+.game-info b{font-size:16px;display:block}
+.game-info p{font-size:12.5px;color:var(--muted);line-height:1.6;margin:3px 0 7px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{
+  font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;
+  background:var(--surface-2);color:var(--muted);display:inline-flex;align-items:center;gap:4px;
+}
+.badge .icon{width:12px;height:12px}
+.badge.pwa{background:var(--accent-soft);color:var(--accent-dark)}
+body.dark .badge.pwa{color:#c4b5fd}
+.badge.done{background:var(--green-soft);color:var(--green)}
+.get-btn{
+  flex:none;background:var(--accent);color:#fff;font-weight:800;font-size:13.5px;
+  padding:11px 18px;border-radius:999px;transition:transform .15s ease;
+}
+.get-btn:active{transform:scale(.93)}
+.get-btn.done{background:var(--green-soft);color:var(--green)}
+
+.soon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.soon-card{
+  background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);
+  padding:18px 8px 14px;text-align:center;color:var(--muted);
+}
+.soon-card .soon-ic{
+  width:52px;height:52px;margin:0 auto 10px;border-radius:16px;background:var(--surface-2);
+  display:grid;place-items:center;color:var(--accent);
+}
+.soon-card b{font-size:13px;color:var(--text);display:block}
+.soon-card span{font-size:11.5px}
+
+.empty{
+  text-align:center;color:var(--muted);padding:44px 20px;font-size:14px;line-height:1.9;
+}
+.empty .soon-ic{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;background:var(--surface-2);
+  display:grid;place-items:center;color:var(--accent)}
+.empty .icon{width:30px;height:30px}
+
+/* ===== Bottom nav ===== */
+nav{
+  flex:none;display:flex;background:var(--surface);border-top:1px solid var(--line);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:30;
+}
+.nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:7px 0 5px;border-radius:15px;color:var(--muted);font-size:11.5px;font-weight:700;
+  transition:color .18s ease,background .18s ease,transform .15s ease;
+}
+.nav-btn:active{transform:scale(.93)}
+.nav-btn.on{color:var(--accent);background:var(--accent-soft)}
+
+/* ===== Overlay pages (detail / settings sub) ===== */
+.overlay{
+  position:absolute;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column;
+  max-width:560px;margin:0 auto;
+}
+.overlay.open{display:flex;animation:overlayIn .36s cubic-bezier(.32,.72,.24,1)}
+.overlay.closing{animation:overlayOut .3s cubic-bezier(.32,.72,.24,1) forwards}
+@keyframes overlayIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes overlayOut{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.overlay-head{
+  flex:none;display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:var(--surface);border-bottom:1px solid var(--line);
+}
+.overlay-head b{font-size:17px;flex:1}
+.close-btn{
+  width:42px;height:42px;border-radius:50%;background:#1e1b2e;color:#fff;
+  border:2px solid #ef4444;display:grid;place-items:center;flex:none;transition:transform .15s ease;
+}
+.close-btn:active{transform:scale(.9)}
+.overlay-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 30px;scrollbar-width:none}
+.overlay-body::-webkit-scrollbar{display:none}
+
+.detail-hero{border-radius:26px;overflow:hidden;position:relative;color:#fff;
+  background:linear-gradient(150deg,#2a1454,#4c1d95 55%,#7c3aed);padding:22px 18px}
+.detail-hero img{width:88px;height:88px;border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.detail-hero h1{font-size:24px;margin:14px 0 5px}
+.detail-hero p{font-size:13.5px;color:#e9e2ff;line-height:1.8}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center}
+.stat b{font-size:15px;display:block}
+.stat span{font-size:11px;color:var(--muted)}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-top:14px}
+.card h3{font-size:15.5px;margin-bottom:9px}
+.card p,.card li{font-size:13.5px;color:var(--muted);line-height:1.9}
+.card ul{list-style:none}
+.card li{display:flex;gap:9px;align-items:flex-start;padding:3px 0}
+.card li .icon{width:17px;height:17px;color:var(--accent);margin-top:4px}
+.steps{counter-reset:st}
+.steps li{counter-increment:st}
+.steps li::before{
+  content:counter(st);flex:none;width:22px;height:22px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:800;
+  display:grid;place-items:center;margin-top:3px;
+}
+body.dark .steps li::before{color:#c4b5fd}
+
+/* ===== Settings ===== */
+.saved-row{
+  display:none;align-items:center;gap:9px;background:var(--green-soft);color:var(--green);
+  border-radius:15px;padding:12px 14px;font-size:13.5px;font-weight:700;margin-bottom:14px;
+}
+.saved-row.show{display:flex;animation:slideNext .3s ease}
+.saved-row .check{
+  width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;
+  display:grid;place-items:center;flex:none;
+}
+.saved-row .check .icon{width:14px;height:14px;stroke-width:3}
+.set-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
+.set-row{display:flex;align-items:center;gap:12px;padding:15px 16px;width:100%;text-align:right}
+.set-row + .set-row{border-top:1px solid var(--line)}
+.set-ic{width:40px;height:40px;border-radius:13px;background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;flex:none}
+.set-txt{flex:1;min-width:0}
+.set-txt b{font-size:14.5px;display:block}
+.set-txt span{font-size:12px;color:var(--muted)}
+.switch{
+  width:52px;height:30px;border-radius:999px;background:var(--line);flex:none;position:relative;
+  transition:background .2s ease;
+}
+.switch::after{
+  content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.22);transition:transform .22s cubic-bezier(.32,.72,.24,1);
+}
+.switch.on{background:var(--accent)}
+.switch.on::after{transform:translateX(-22px)}
+.swatches{display:flex;gap:10px}
+.swatch{width:34px;height:34px;border-radius:50%;border:3px solid transparent;transition:transform .15s ease,border-color .15s ease}
+.swatch:active{transform:scale(.9)}
+.swatch.on{border-color:var(--text)}
+.version{text-align:center;color:var(--muted);font-size:12px;line-height:1.9;padding:8px 0 4px}
+
+/* ===== Sheet & toast ===== */
+.scrim{
+  position:absolute;inset:0;background:rgba(20,12,40,.45);z-index:60;display:none;
+  max-width:560px;margin:0 auto;
+}
+.scrim.open{display:block;animation:fadeIn .25s ease}
+.scrim.closing{animation:fadeOut .25s ease forwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;background:var(--surface);z-index:61;
+  border-radius:26px 26px 0 0;padding:12px 20px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(105%);transition:transform .38s cubic-bezier(.32,.72,.24,1);
+  max-width:560px;margin:0 auto;
+}
+.sheet.open{transform:translateY(0)}
+.grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:2px auto 16px}
+.sheet h3{font-size:17px;margin-bottom:8px}
+.sheet p{font-size:13.5px;color:var(--muted);line-height:1.9;margin-bottom:16px}
+#toast{
+  position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  background:#1e1b2e;color:#fff;font-size:13.5px;font-weight:700;padding:12px 20px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:all .3s ease;z-index:80;white-space:nowrap;
+  box-shadow:0 14px 34px rgba(0,0,0,.3);display:flex;align-items:center;gap:8px;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast .icon{width:16px;height:16px;color:#4ade80}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header>
+    <img class="logo" src="store-icon-192.png" alt="شعار ألعاب أمقزرنت">
+    <div class="brand"><b>ألعاب أمقزرنت</b><span>AMGZRNT GAME</span></div>
+    <button class="head-btn" id="installStoreBtn" aria-label="تثبيت المتجر">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+    </button>
+    <button class="head-btn" data-goto="settings" aria-label="الإعدادات">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09c.24.72.9 1.3 1.64 1.51.55.16 1.15.03 1.6-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.05c.21.74.79 1.4 1.51 1.64H21a2 2 0 1 1 0 4h-.09c-.72.24-1.3.9-1.51 1.64Z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===== الرئيسية ===== -->
+    <section class="page active" id="page-home">
+      <label class="search">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" placeholder="ابحث عن لعبة..." autocomplete="off">
+      </label>
+
+      <div class="chips" id="chips">
+        <button class="chip on" data-cat="all">الكل</button>
+        <button class="chip" data-cat="action">أكشن</button>
+        <button class="chip" data-cat="horror">رعب</button>
+        <button class="chip" data-cat="3d">ثلاثي الأبعاد</button>
+        <button class="chip" data-cat="pwa">PWA</button>
+        <button class="chip" data-cat="soon">قريبًا</button>
+      </div>
+
+      <button class="hero" id="heroCard">
+        <svg class="hero-art" viewBox="0 0 400 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <circle cx="338" cy="42" r="24" fill="#f5efff" opacity=".9"/>
+          <path d="M250 240V120h18V96h14v24h20V84h16v36h18v120Z" fill="#1c0b3d" opacity=".55"/>
+          <path d="M292 84l8-26 8 26Z" fill="#1c0b3d" opacity=".55"/>
+          <g stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" opacity=".65">
+            <path d="M40 30l-7 16M90 18l-7 16M150 34l-7 16M205 16l-7 16M300 150l-7 16M355 120l-7 16M70 120l-7 16"/>
+          </g>
+          <circle cx="318" cy="168" r="7" fill="#7dd3fc"/>
+          <circle cx="318" cy="168" r="16" fill="#7dd3fc" opacity=".25"/>
+        </svg>
+        <div class="hero-body">
+          <span class="hero-tag">
+            <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="m12 3 2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7Z"/></svg>
+            لعبة مميزة
+          </span>
+          <h1>القلعة الممطرة 3D</h1>
+          <p>تقدّم داخل قلعة ليلية تحت المطر والبرق، قابل التاجر، حلّ الألغاز، واحفظ تقدّمك عند الآلة الكاتبة.</p>
+          <div class="hero-meta">
+            <span><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span id="heroSize">حزمة PWA</span></span>
+            <span><svg class="icon" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>تعمل على الجوال</span>
+            <span><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg>بدون إنترنت بعد التثبيت</span>
+          </div>
+          <span class="btn btn-white">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z"/></svg>
+            عرض اللعبة
+          </span>
+        </div>
+      </button>
+
+      <div class="sec-head"><h2>ألعاب المتجر</h2><span id="gamesCount"></span></div>
+      <div id="gamesList"></div>
+      <div class="empty" id="noResults" style="display:none">
+        <div class="soon-ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></div>
+        لا توجد لعبة مطابقة لبحثك الآن.
+      </div>
+
+      <div class="sec-head"><h2>قادم قريبًا</h2><span>نعمل عليها الآن</span></div>
+      <div class="soon-grid">
+        <div class="soon-card">
+          <div class="soon-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M5 16 6.6 8.5A2 2 0 0 1 8.6 7h6.8a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v3.5h-2.5"/><path d="M4 19.5V16"/><circle cx="7.5" cy="19.5" r="1.8"/><circle cx="16.5" cy="19.5" r="1.8"/></svg></div>
+          <b>سباقات</b><span>قريبًا</span>
+        </div>
+        <div class="soon-card">
+          <div class="soon-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M9 4a2 2 0 1 1 4 0h4a1 1 0 0 1 1 1v4a2 2 0 1 0 0 4v4a1 1 0 0 1-1 1h-4a2 2 0 1 1-4 0H5a1 1 0 0 1-1-1v-4a2 2 0 1 0 0-4V5a1 1 0 0 1 1-1Z"/></svg></div>
+          <b>ألغاز</b><span>قريبًا</span>
+        </div>
+        <div class="soon-card">
+          <div class="soon-ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></div>
+          <b>مغامرات</b><span>قريبًا</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== الألعاب ===== -->
+    <section class="page" id="page-games">
+      <div class="sec-head" style="margin-top:2px"><h2>كل الألعاب</h2><span>جاهزة للتحميل والتثبيت</span></div>
+      <div id="allGamesList"></div>
+      <div class="card">
+        <h3>كيف تعمل ألعاب PWA؟</h3>
+        <p>اللعبة ملف ويب واحد يعمل من المتصفح، وبعد تثبيتها تظهر بأيقونة على شاشتك الرئيسية وتعمل بدون إنترنت مثل أي تطبيق، دون متجر تطبيقات.</p>
+      </div>
+    </section>
+
+    <!-- ===== مكتبتي ===== -->
+    <section class="page" id="page-library">
+      <div class="sec-head" style="margin-top:2px"><h2>مكتبتي</h2><span>ألعابك المحمّلة</span></div>
+      <div id="libraryList"></div>
+      <div class="empty" id="libraryEmpty">
+        <div class="soon-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg></div>
+        مكتبتك فارغة حتى الآن.<br>حمّل لعبة من المتجر وستظهر هنا.
+      </div>
+    </section>
+
+    <!-- ===== الإعدادات ===== -->
+    <section class="page" id="page-settings">
+      <div class="sec-head" style="margin-top:2px"><h2>الإعدادات</h2><span>تُحفظ على جهازك</span></div>
+      <div class="saved-row" id="savedRow">
+        <span class="check"><svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <span id="savedText"></span>
+      </div>
+
+      <div class="set-group">
+        <div class="set-row">
+          <span class="set-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg></span>
+          <span class="set-txt"><b>الوضع الليلي</b><span id="darkVal">مغلق — أبيض وبنفسجي فاتح</span></span>
+          <button class="switch" id="darkSwitch" aria-label="تبديل الوضع الليلي"></button>
+        </div>
+        <div class="set-row">
+          <span class="set-ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><path d="M12 21c4 0 9-2.7 9-9"/></svg></span>
+          <span class="set-txt"><b>لون المتجر</b><span id="accentVal">بنفسجي</span></span>
+          <span class="swatches" id="swatches">
+            <button class="swatch on" data-accent="#7c3aed" data-dark="#5b21b6" data-soft="#ede9fe" data-name="بنفسجي" style="background:#7c3aed" aria-label="بنفسجي"></button>
+            <button class="swatch" data-accent="#9333ea" data-dark="#6b21a8" data-soft="#f3e8ff" data-name="أرجواني" style="background:#9333ea" aria-label="أرجواني"></button>
+            <button class="swatch" data-accent="#4f46e5" data-dark="#3730a3" data-soft="#e0e7ff" data-name="نيلي" style="background:#4f46e5" aria-label="نيلي"></button>
+          </span>
+        </div>
+        <div class="set-row">
+          <span class="set-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12h4l2.5-6 4 12L17 12h3"/></svg></span>
+          <span class="set-txt"><b>انزلاق الصفحات</b><span id="animVal">مفعّل</span></span>
+          <button class="switch on" id="animSwitch" aria-label="تبديل انزلاق الصفحات"></button>
+        </div>
+        <div class="set-row">
+          <span class="set-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4.5v-13L8 10Z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6"/></svg></span>
+          <span class="set-txt"><b>أصوات اللمس</b><span id="soundVal">مفعّلة</span></span>
+          <button class="switch on" id="soundSwitch" aria-label="تبديل أصوات اللمس"></button>
+        </div>
+      </div>
+
+      <div class="set-group">
+        <button class="set-row" id="installStoreRow">
+          <span class="set-ic"><svg class="icon" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7"/><path d="m9 11.5 3 3 3-3"/></svg></span>
+          <span class="set-txt"><b>تثبيت المتجر PWA</b><span>أيقونة على الشاشة الرئيسية ويعمل بدون إنترنت</span></span>
+          <svg class="icon" viewBox="0 0 24 24" style="color:var(--muted)"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+        <button class="set-row" id="clearLibraryRow">
+          <span class="set-ic"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/></svg></span>
+          <span class="set-txt"><b>مسح سجل التحميلات</b><span>يفرّغ مكتبتي داخل المتجر فقط</span></span>
+          <svg class="icon" viewBox="0 0 24 24" style="color:var(--muted)"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+      </div>
+
+      <p class="version">ألعاب أمقزرنت — AMGZRNT GAME<br>الإصدار 1.0 — متجر PWA</p>
+    </section>
+  </main>
+
+  <nav id="bottomNav">
+    <button class="nav-btn on" data-page="home">
+      <svg class="icon" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>الرئيسية
+    </button>
+    <button class="nav-btn" data-page="games">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5-1.4 0-2.6-.6-3.5-1.5h-3C9.6 17.4 8.4 18 7 18a5 5 0 0 1-5-5c0-2.8 2.2-5 5-5Z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.8" r="1" fill="currentColor" stroke="none"/></svg>الألعاب
+    </button>
+    <button class="nav-btn" data-page="library">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>مكتبتي
+    </button>
+    <button class="nav-btn" data-page="settings">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>الإعدادات
+    </button>
+  </nav>
+
+  <!-- ===== صفحة تفاصيل اللعبة ===== -->
+  <div class="overlay" id="detailOverlay" aria-hidden="true">
+    <div class="overlay-head">
+      <button class="close-btn" id="detailClose" aria-label="إغلاق">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <b>تفاصيل اللعبة</b>
+    </div>
+    <div class="overlay-body">
+      <div class="detail-hero">
+        <img src="game-icon-192.png" alt="أيقونة القلعة الممطرة">
+        <h1>القلعة الممطرة 3D</h1>
+        <p>لعبة أكشن ورعب ثلاثية الأبعاد بمنظور الشخص الثالث: ساحة قلعة ممطرة، تاجر يرحّب بك، ألغاز، أسلحة، وغرف حفظ بالآلة الكاتبة.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><b>7</b><span>مراحل</span></div>
+        <div class="stat"><b>3D</b><span>منظور ثالث</span></div>
+        <div class="stat"><b id="statSize">—</b><span>حجم الحزمة</span></div>
+        <div class="stat"><b>PWA</b><span>تثبيت مباشر</span></div>
+      </div>
+
+      <button class="btn btn-accent btn-block" id="playBtn">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z"/></svg>
+        العب الآن
+      </button>
+      <div class="action-grid">
+        <button class="btn btn-soft" id="downloadBtn">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          تحميل الحزمة
+        </button>
+        <button class="btn btn-ghost" id="installGameBtn">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7"/><path d="m9 11.5 3 3 3-3"/></svg>
+          تثبيت اللعبة
+        </button>
+      </div>
+      <div class="saved-row" id="downloadedRow" style="margin-top:14px">
+        <span class="check"><svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <span>تم تحميل اللعبة — تجدها أيضًا في مكتبتي</span>
+      </div>
+
+      <div class="card">
+        <h3>ماذا داخل اللعبة؟</h3>
+        <ul>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>سبع مراحل: الساحة، القاعة، الكنيسة، القبو، برج الجرس، المكتبة، وقاعة العرش.</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>تاجر يشتري ويبيع الأسلحة والذخيرة والأعشاب.</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>منظار قنّاص من الداخل، حقيبة مخزون، وخانات أسلحة مرئية.</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>غرف حفظ بالآلة الكاتبة، وتقدر تختار موسيقى الحفظ من جهازك.</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>تحكم جوال خفيف: عصا حركة عائمة وأزرار كبيرة وإعدادات قبل اللعب.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>طريقة التثبيت</h3>
+        <ul class="steps">
+          <li>اضغط «تثبيت اللعبة» وستفتح اللعبة مع زر التثبيت.</li>
+          <li>وافق على التثبيت لتظهر أيقونتها على شاشتك الرئيسية.</li>
+          <li>بعدها تعمل اللعبة بدون إنترنت، وبالعرض الأفقي أفضل.</li>
+        </ul>
+        <p style="margin-top:10px">أو حمّل الحزمة ZIP وفكّ ضغطها وافتح ملف index.html داخلها.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ورقة سفلية ===== -->
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <div class="grab"></div>
+    <h3 id="sheetTitle"></h3>
+    <p id="sheetText"></p>
+    <button class="btn btn-accent btn-block" id="sheetOk">فهمت</button>
+  </div>
+
+  <div id="toast">
+    <svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    <span id="toastText"></span>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- البيانات ---------- */
+const GAMES = [{
+  id:"rainy-castle",
+  name:"القلعة الممطرة 3D",
+  desc:"أكشن ورعب بمنظور الشخص الثالث داخل قلعة ممطرة: تاجر، ألغاز، أسلحة، وغرف حفظ.",
+  cats:["action","horror","3d","pwa"],
+  thumb:"game-icon-192.png",
+  play:"game.html",
+  zip:"rainy-castle-pwa.zip",
+  size:"حزمة PWA"
+}];
+
+/* ---------- الإعدادات المحفوظة ---------- */
+const SET_KEY="amgzrnt_settings_v1", LIB_KEY="amgzrnt_library_v1";
+let settings={dark:false,anim:true,sound:true,accent:"#7c3aed",accentDark:"#5b21b6",accentSoft:"#ede9fe",accentName:"بنفسجي"};
+try{ Object.assign(settings, JSON.parse(localStorage.getItem(SET_KEY)||"{}")); }catch(e){}
+let library={};
+try{ library=JSON.parse(localStorage.getItem(LIB_KEY)||"{}"); }catch(e){}
+
+function saveSettings(msg){
+  localStorage.setItem(SET_KEY, JSON.stringify(settings));
+  if(msg){
+    $("#savedText").textContent=msg;
+    const row=$("#savedRow"); row.classList.remove("show"); void row.offsetWidth; row.classList.add("show");
+  }
+}
+function applySettings(){
+  document.body.classList.toggle("dark",settings.dark);
+  document.body.classList.toggle("no-anim",!settings.anim);
+  const r=document.documentElement.style;
+  r.setProperty("--accent",settings.accent);
+  r.setProperty("--accent-dark",settings.accentDark);
+  if(!settings.dark) r.setProperty("--accent-soft",settings.accentSoft);
+  else r.removeProperty("--accent-soft");
+  $("#darkSwitch").classList.toggle("on",settings.dark);
+  $("#animSwitch").classList.toggle("on",settings.anim);
+  $("#soundSwitch").classList.toggle("on",settings.sound);
+  $("#darkVal").textContent=settings.dark?"مفعّل":"مغلق — أبيض وبنفسجي فاتح";
+  $("#animVal").textContent=settings.anim?"مفعّل":"مغلق";
+  $("#soundVal").textContent=settings.sound?"مفعّلة":"مغلقة";
+  $("#accentVal").textContent=settings.accentName;
+  $$("#swatches .swatch").forEach(s=>s.classList.toggle("on",s.dataset.accent===settings.accent));
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",settings.accent);
+}
+
+/* ---------- صوت لمس خفيف ---------- */
+let audioCtx=null;
+function tapSound(){
+  if(!settings.sound) return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type="sine"; o.frequency.value=660;
+    g.gain.setValueAtTime(.05,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.09);
+    o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+.1);
+  }catch(e){}
+}
+
+/* ---------- التنقل بانزلاق ---------- */
+const ORDER=["home","games","library","settings"];
+let current="home";
+function goto(page){
+  if(page===current) return;
+  const dir=ORDER.indexOf(page)>ORDER.indexOf(current)?"slide-next":"slide-prev";
+  $$(".page").forEach(p=>p.classList.remove("active","slide-next","slide-prev"));
+  const el=$("#page-"+page);
+  el.classList.add("active");
+  if(settings.anim){ void el.offsetWidth; el.classList.add(dir); }
+  el.scrollTop=0;
+  $$("#bottomNav .nav-btn").forEach(b=>b.classList.toggle("on",b.dataset.page===page));
+  current=page;
+}
+$$("#bottomNav .nav-btn").forEach(b=>b.addEventListener("click",()=>{tapSound();goto(b.dataset.page);}));
+$$("[data-goto]").forEach(b=>b.addEventListener("click",()=>{tapSound();goto(b.dataset.goto);}));
+
+/* ---------- بطاقات الألعاب ---------- */
+const checkSvg='<svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+function gameCard(g){
+  const done=!!library[g.id];
+  return `<button class="game-card" data-game="${g.id}">
+    <img class="game-thumb" src="${g.thumb}" alt="أيقونة ${g.name}">
+    <span class="game-info">
+      <b>${g.name}</b><p>${g.desc}</p>
+      <span class="badges">
+        <span class="badge pwa">PWA</span><span class="badge">3D</span><span class="badge">أكشن ورعب</span>
+        ${done?`<span class="badge done">${checkSvg}في مكتبتي</span>`:""}
+      </span>
+    </span>
+    <span class="get-btn ${done?"done":""}">${done?"فتح":"تحميل"}</span>
+  </button>`;
+}
+function renderGames(){
+  const q=$("#searchInput").value.trim();
+  const cat=$("#chips .chip.on").dataset.cat;
+  const list=GAMES.filter(g=>(cat==="all"||g.cats.includes(cat))&&(!q||g.name.includes(q)||g.desc.includes(q)));
+  $("#gamesList").innerHTML=list.map(gameCard).join("");
+  $("#noResults").style.display=list.length?"none":"block";
+  $("#gamesCount").textContent=list.length?list.length+" لعبة جاهزة":"";
+  $("#allGamesList").innerHTML=GAMES.map(gameCard).join("");
+  const owned=GAMES.filter(g=>library[g.id]);
+  $("#libraryList").innerHTML=owned.map(gameCard).join("");
+  $("#libraryEmpty").style.display=owned.length?"none":"block";
+  $$("[data-game]").forEach(c=>c.addEventListener("click",()=>{tapSound();openDetail();}));
+}
+$("#searchInput").addEventListener("input",renderGames);
+$$("#chips .chip").forEach(c=>c.addEventListener("click",()=>{
+  tapSound();
+  $$("#chips .chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); renderGames();
+}));
+
+/* ---------- تفاصيل اللعبة ---------- */
+const overlay=$("#detailOverlay");
+function openDetail(){
+  overlay.classList.remove("closing"); overlay.classList.add("open");
+  overlay.setAttribute("aria-hidden","false");
+  overlay.querySelector(".overlay-body").scrollTop=0;
+  $("#downloadedRow").classList.toggle("show",!!library["rainy-castle"]);
+}
+function closeDetail(){
+  if(!settings.anim){ overlay.classList.remove("open"); return; }
+  overlay.classList.add("closing");
+  setTimeout(()=>{overlay.classList.remove("open","closing");overlay.setAttribute("aria-hidden","true");},290);
+}
+$("#heroCard").addEventListener("click",()=>{tapSound();openDetail();});
+$("#detailClose").addEventListener("click",()=>{tapSound();closeDetail();});
+$("#playBtn").addEventListener("click",()=>{tapSound();location.href=GAMES[0].play;});
+$("#installGameBtn").addEventListener("click",()=>{tapSound();location.href=GAMES[0].play+"?install=1";});
+$("#downloadBtn").addEventListener("click",()=>{
+  tapSound();
+  const a=document.createElement("a");
+  a.href=GAMES[0].zip; a.download="rainy-castle-pwa.zip";
+  document.body.appendChild(a); a.click(); a.remove();
+  library["rainy-castle"]=Date.now();
+  localStorage.setItem(LIB_KEY,JSON.stringify(library));
+  $("#downloadedRow").classList.add("show");
+  renderGames(); toast("بدأ تحميل حزمة اللعبة");
+});
+
+/* ---------- ورقة سفلية وتنبيه ---------- */
+function openSheet(title,text){
+  $("#sheetTitle").textContent=title; $("#sheetText").textContent=text;
+  $("#scrim").classList.remove("closing"); $("#scrim").classList.add("open");
+  $("#sheet").classList.add("open"); $("#sheet").setAttribute("aria-hidden","false");
+}
+function closeSheet(){
+  $("#sheet").classList.remove("open");
+  const sc=$("#scrim"); sc.classList.add("closing");
+  setTimeout(()=>sc.classList.remove("open","closing"),240);
+}
+$("#sheetOk").addEventListener("click",()=>{tapSound();closeSheet();});
+$("#scrim").addEventListener("click",closeSheet);
+let toastTimer=null;
+function toast(msg){
+  $("#toastText").textContent=msg;
+  $("#toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$("#toast").classList.remove("show"),2600);
+}
+
+/* ---------- تثبيت المتجر PWA ---------- */
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
+window.addEventListener("appinstalled",()=>toast("تم تثبيت متجر أمقزرنت"));
+async function installStore(){
+  tapSound();
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const choice=await deferredPrompt.userChoice;
+    if(choice.outcome==="accepted") toast("جارٍ تثبيت المتجر");
+    deferredPrompt=null;
+  }else if(matchMedia("(display-mode: standalone)").matches){
+    toast("المتجر مثبّت عندك بالفعل");
+  }else{
+    openSheet("تثبيت متجر أمقزرنت",
+      "من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وستظهر أيقونة المتجر عندك ويعمل بدون إنترنت. التثبيت المباشر يحتاج فتح المتجر من رابط HTTPS أو خادم محلي.");
+  }
+}
+$("#installStoreBtn").addEventListener("click",installStore);
+$("#installStoreRow").addEventListener("click",installStore);
+
+/* ---------- مفاتيح الإعدادات ---------- */
+$("#darkSwitch").addEventListener("click",()=>{
+  settings.dark=!settings.dark; applySettings(); tapSound();
+  saveSettings("تم الحفظ: الوضع الليلي "+(settings.dark?"مفعّل":"مغلق"));
+});
+$("#animSwitch").addEventListener("click",()=>{
+  settings.anim=!settings.anim; applySettings(); tapSound();
+  saveSettings("تم الحفظ: انزلاق الصفحات "+(settings.anim?"مفعّل":"مغلق"));
+});
+$("#soundSwitch").addEventListener("click",()=>{
+  settings.sound=!settings.sound; applySettings(); tapSound();
+  saveSettings("تم الحفظ: أصوات اللمس "+(settings.sound?"مفعّلة":"مغلقة"));
+});
+$$("#swatches .swatch").forEach(s=>s.addEventListener("click",()=>{
+  settings.accent=s.dataset.accent; settings.accentDark=s.dataset.dark;
+  settings.accentSoft=s.dataset.soft; settings.accentName=s.dataset.name;
+  applySettings(); tapSound();
+  saveSettings("تم الحفظ: لون المتجر "+settings.accentName);
+}));
+$("#clearLibraryRow").addEventListener("click",()=>{
+  tapSound();
+  library={}; localStorage.removeItem(LIB_KEY); renderGames();
+  toast("تم مسح سجل التحميلات");
+});
+
+/* ---------- حجم الحزمة الحقيقي ---------- */
+fetch(GAMES[0].zip,{method:"HEAD"}).then(r=>{
+  const len=+r.headers.get("content-length");
+  if(len){
+    const mb=(len/1048576).toFixed(1)+" MB";
+    $("#statSize").textContent=mb;
+    $("#heroSize").textContent="حزمة PWA — "+mb;
+  }
+}).catch(()=>{});
+
+/* ---------- بدء ---------- */
+applySettings();
+renderGames();
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
