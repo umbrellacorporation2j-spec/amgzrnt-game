@@ -1,15 +1,14 @@
 {
-  "name": "ألعاب أمقزرنت — AMGZRNT GAME",
+  "name": "ألعاب أمقزرنت",
   "short_name": "أمقزرنت",
-  "description": "متجر ألعاب PWA: حمّل والعب على جوالك",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f7f5ff",
-  "theme_color": "#7c3aed",
+  "orientation": "any",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#f3eadb",
+  "theme_color": "#f3eadb",
   "icons": [
     {
       "src": "store-icon-192.png",
@@ -29,6 +28,5 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ],
-  "id": "./index.html"
+  ]
 }

@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function role() { return me().role; }
+    function banned() { return me().get('banned', false) == true; }
+    function ok() { return signedIn() && !banned(); }
+    function staff() { return signedIn() && role() in ['support','admin']; }
+    function admin() { return signedIn() && role() == 'admin'; }
+    function isDev() { return ok() && role() in ['developer','admin']; }
+    function priceOk(d) { return d.price is number && d.price >= 0 && d.price <= 999; }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || staff());
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role in ['user','developer']
+                    && request.resource.data.get('banned', false) == false;
+      allow update: if admin()
+                    || (signedIn() && request.auth.uid == uid
+                        && request.resource.data.get('banned', false) == resource.data.get('banned', false)
+                        && (request.resource.data.role == resource.data.role
+                            || (resource.data.role == 'user' && request.resource.data.role == 'developer')));
+      match /library/{gid} { allow read, write: if signedIn() && request.auth.uid == uid; }
+    }
+
+    match /games/{gid} {
+      allow read: if resource.data.status == 'approved' || (signedIn() && (resource.data.devId == request.auth.uid || staff()));
+      allow create: if isDev() && request.resource.data.devId == request.auth.uid
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.get('featured', false) == false
+                    && priceOk(request.resource.data);
+      allow update: if admin()
+                    || (staff() && request.resource.data.status != 'suspended' && resource.data.status != 'suspended')
+                    || (ok() && resource.data.devId == request.auth.uid && resource.data.status != 'suspended'
+                        && request.resource.data.status == 'pending'
+                        && request.resource.data.devId == resource.data.devId
+                        && request.resource.data.get('featured', false) == resource.data.get('featured', false)
+                        && priceOk(request.resource.data))
+                    || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['downloads','sales']));
+      allow delete: if admin() || (ok() && resource.data.devId == request.auth.uid && resource.data.status != 'suspended');
+      match /supporters/{uid} {
+        allow read: if true;
+        allow create: if ok() && request.auth.uid == uid;
+        allow delete: if signedIn() && request.auth.uid == uid;
+      }
+      match /reviews/{uid} {
+        allow read: if true;
+        allow create, update: if ok() && request.auth.uid == uid && request.resource.data.rating is int
+                              && request.resource.data.rating >= 1 && request.resource.data.rating <= 5;
+        allow delete: if signedIn() && (request.auth.uid == uid || staff());
+      }
+    }
+    match /{path=**}/reviews/{rid} { allow read: if true; }
+
+    match /developers/{uid} {
+      allow read: if true;
+      allow create: if isDev() && request.auth.uid == uid && request.resource.data.get('verified', false) == false;
+      allow update: if staff()
+                    || (isDev() && request.auth.uid == uid
+                        && request.resource.data.get('verified', false) == resource.data.get('verified', false));
+      allow delete: if admin();
+    }
+
+    match /config/{id} {
+      allow read: if true;
+      allow write: if staff() && (admin() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['announcement','announcementKind','updatedAt','by']));
+    }
+
+    match /orders/{oid} {
+      allow create: if ok() && request.resource.data.uid == request.auth.uid;
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.devId == request.auth.uid || staff());
+    }
+
+    match /tickets/{tid} {
+      allow create: if ok() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'open';
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || staff());
+      allow update: if staff();
+    }
+
+    match /notifications/{nid} {
+      allow create: if staff() && (admin() || request.resource.data.kind in ['info','notice']);
+      allow read: if signedIn() && (resource.data.to == request.auth.uid || resource.data.to == 'all'
+                    || (resource.data.to == 'developers' && role() in ['developer','admin']) || staff());
+      allow delete: if admin();
+    }
+
+    match /ads/{aid} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /logs/{lid} {
+      allow create: if staff();
+      allow read: if admin();
+    }
+  }
+}
