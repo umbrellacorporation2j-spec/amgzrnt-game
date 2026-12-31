@@ -1,0 +1,7 @@
+{
+  "name": "amgzrnt-store",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

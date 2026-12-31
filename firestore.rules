@@ -54,7 +54,8 @@ service cloud.firestore {
 
     match /developers/{uid} {
       allow read: if true;
-      allow create: if isDev() && request.auth.uid == uid && request.resource.data.get('verified', false) == false;
+      allow create: if staff()
+                    || (isDev() && request.auth.uid == uid && request.resource.data.get('verified', false) == false);
       allow update: if staff()
                     || (isDev() && request.auth.uid == uid
                         && request.resource.data.get('verified', false) == resource.data.get('verified', false));
@@ -63,7 +64,9 @@ service cloud.firestore {
 
     match /config/{id} {
       allow read: if true;
-      allow write: if staff() && (admin() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['announcement','announcementKind','updatedAt','by']));
+      allow write: if admin()
+                   || (staff() && (resource == null
+                       || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['announcement','announcementKind','updatedAt','by'])));
     }
 
     match /orders/{oid} {

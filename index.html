@@ -517,6 +517,7 @@ const T0 = performance.now();
 var ads = [], prefs = (() => { const d = { hide: [], mute: [], less: {}, hideAds: [], noAds: false }; try { return Object.assign(d, JSON.parse(localStorage.getItem("amg_prefs") || "{}")); } catch { return d; } })();
 function vis() { return all().filter(g => !prefs.hide.includes(g.id) && !prefs.mute.includes(g.category)).map((g, i) => [g, i]).sort((a, b) => ((prefs.less[a[0].category] || 0) - (prefs.less[b[0].category] || 0)) || (a[1] - b[1])).map(x => x[0]); }
 const CK = "amg_cache", LK = "amg_lib";
+const APPCHECK_KEY = ""; // ضع هنا مفتاح reCAPTCHA v3 (Site key) لتفعيل App Check
 const _fb = {};
 try {
   Object.assign(_fb,
@@ -525,9 +526,12 @@ try {
     await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"),
     await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js"));
 } catch (e) { console.warn("Firebase غير متاح، يعمل المتجر دون اتصال", e); }
+if (APPCHECK_KEY) { try { Object.assign(_fb, await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js")); } catch (e) { console.warn("App Check غير متاح", e); } }
+const _strip = o => { if (Array.isArray(o)) return o.map(_strip); if (o && typeof o === "object" && (Object.getPrototypeOf(o) === Object.prototype || Object.getPrototypeOf(o) === null)) { const r = {}; for (const k in o) if (o[k] !== undefined) r[k] = _strip(o[k]); return r; } return o; };
+for (const n of ["addDoc", "setDoc", "updateDoc"]) if (_fb[n]) { const f = _fb[n]; _fb[n] = (...a) => { a[1] = _strip(a[1]); return f(...a); }; }
 const _off = () => { throw new Error("offline"); };
 const { initializeApp = _off, getAnalytics = _off, isSupported = () => Promise.resolve(false), getAuth = _off, onAuthStateChanged = (a, cb) => cb(null),
-  signInWithEmailAndPassword = _off, createUserWithEmailAndPassword = _off, signInWithPopup = _off, GoogleAuthProvider = class { }, signOut = _off, sendPasswordResetEmail = _off, updateProfile = _off,
+  initializeAppCheck = null, ReCaptchaV3Provider = class { }, signInWithEmailAndPassword = _off, createUserWithEmailAndPassword = _off, signInWithPopup = _off, GoogleAuthProvider = class { }, signOut = _off, sendPasswordResetEmail = _off, updateProfile = _off,
   getFirestore = _off, collection = _off, collectionGroup = _off, doc = _off, getDoc = _off, setDoc = _off, addDoc = _off, updateDoc = _off, deleteDoc = _off, getDocs = _off, query = _off, where = _off, orderBy = _off, serverTimestamp = _off, increment = _off } = _fb;
 
 const firebaseConfig = {
@@ -540,7 +544,7 @@ const firebaseConfig = {
   measurementId: "G-7ZSDT59HWB"
 };
 let app, auth, db;
-try { app = initializeApp(firebaseConfig); isSupported().then(ok => { if (ok) getAnalytics(app); }).catch(() => { }); auth = getAuth(app); auth.languageCode = "ar"; db = getFirestore(app); } catch (e) { console.warn(e); }
+try { app = initializeApp(firebaseConfig); if (APPCHECK_KEY && initializeAppCheck) { try { if (location.hostname === "localhost") self.FIREBASE_APPCHECK_DEBUG_TOKEN = true; initializeAppCheck(app, { provider: new ReCaptchaV3Provider(APPCHECK_KEY), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn(e); } } isSupported().then(ok => { if (ok) getAnalytics(app); }).catch(() => { }); auth = getAuth(app); auth.languageCode = "ar"; db = getFirestore(app); } catch (e) { console.warn(e); }
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -674,10 +678,10 @@ onAuthStateChanged(auth, async u => {
   if (u) {
     try {
       const ref = doc(db, "users", u.uid), s = await getDoc(ref);
-      if (s.exists()) profile = { id: u.uid, ...s.data() };
+      if (s.exists()) { profile = { id: u.uid, ...s.data() }; profile.name = profile.name || u.displayName || (u.email || "").split("@")[0] || "مستخدم"; if (!profile.role) profile.role = "user"; }
       else { profile = { id: u.uid, name: u.displayName || "لاعب", email: u.email, role: "user" }; await setDoc(ref, { name: profile.name, email: u.email, role: "user", createdAt: serverTimestamp() }); }
       (await getDocs(collection(db, "users", u.uid, "library"))).forEach(d => library[d.id] = true);
-    } catch (e) { console.warn(e); }
+    } catch (e) { console.warn(e); if (!profile) profile = { id: u.uid, name: u.displayName || (u.email || "").split("@")[0] || "مستخدم", email: u.email, role: "user" }; }
   } else { try { library = JSON.parse(localStorage.getItem(LK) || "{}"); } catch { } }
   paintAvatars(); renderAll(); authDone = true; tryReveal(); try { applyMaint(); applyBan(); setTimeout(checkNotes, 3500); } catch { }
 });
@@ -824,7 +828,7 @@ function gameForm(g) {
   <label class="lbl">التصنيف</label><select class="f" id="gCat">${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${g?.category === k ? "selected" : ""}>${v}</option>`).join("")}</select>
   <label class="lbl">رابط اللعبة</label><input class="f" id="gPlay" dir="ltr" placeholder="https://my-game.netlify.app" value="${esc(g?.playUrl || "")}">
   <label class="lbl">رابط صورة اللعبة المباشر</label><input class="f" id="gImg" dir="ltr" placeholder="https://i.postimg.cc/xxxx/game.png" value="${esc(g?.imageUrl || "")}">
-  <p class="hint">ارفع صورتك على <a href="https://postimages.org" target="_blank" rel="noopener">postimages.org</a> وانسخ «الرابط المباشر». إن تركته فارغًا تؤخذ لقطة تلقائية من رابط اللعبة.</p>
+  <p class="hint">اضغط «رفع صورة من الجهاز» وسيُحفظ الرابط تلقائيًا، أو الصق رابطًا مباشرًا. إن تركته فارغًا تؤخذ لقطة تلقائية من رابط اللعبة.</p>
   <img class="preview" id="gPrev" alt="">
   <label class="lbl">نوع النشر</label><select class="f" id="gBeta"><option value="0">نسخة كاملة</option><option value="1" ${g?.isBeta ? "selected" : ""}>نسخة تجريبية (Beta)</option></select>
   <textarea class="f" id="gBetaN" maxlength="400" placeholder="للنسخة التجريبية: ما الجديد وما المشاكل المعروفة؟">${esc(g?.betaNotes || "")}</textarea>
@@ -1085,9 +1089,9 @@ onAuthStateChanged(auth, async u => {
 
 
 /* ===== رفع الصور من الجهاز إلى imagg.cc (رابط مباشر فقط، بلا تخزين في Firebase) ===== */
-const IMG_API = { url: "https://api.imagg.cc/v1/images", site: "https://imagg.cc", key: "" };
+const IMG_API = { url: "/api/upload" };
 async function shrinkImg(f) {
-  if (f.type === "image/gif" || f.size < 600 * 1024) return f;
+  if (f.type === "image/gif" || f.size < 300 * 1024) return f;
   try {
     const bmp = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
     c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
@@ -1096,19 +1100,20 @@ async function shrinkImg(f) {
 }
 async function uploadImg(f) {
   if (!/^image\/(jpeg|png|webp|gif)$/.test(f.type)) throw new Error("الصيغ المسموحة: JPG وPNG وWebP وGIF");
-  if (f.size > 7 * 1024 * 1024) throw new Error("الحد الأقصى 7 ميجابايت");
-  const key = localStorage.getItem("amg_imgkey") || IMG_API.key; if (!key) throw new Error("لم يُضبط مفتاح الرفع");
-  const fd = new FormData(); fd.append("image", await shrinkImg(f));
-  const r = await fetch(IMG_API.url, { method: "POST", headers: { Authorization: "Bearer " + key }, body: fd });
+  if (!user || !user.getIdToken) throw new Error("سجّل الدخول أولًا لرفع الصور");
+  const sm = await shrinkImg(f);
+  if (sm.size > 4 * 1024 * 1024) throw new Error("حجم الصورة أكبر من 4 ميجابايت");
+  const tok = await user.getIdToken();
+  let r; try { r = await fetch(IMG_API.url, { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": sm.type || "image/webp" }, body: sm }); } catch { throw new Error("تعذّر الاتصال بخدمة الرفع"); }
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error?.message || j.message || ("فشل الرفع (" + r.status + ")"));
-  const u = j.url || j.data?.url || j.image?.url || j.data?.image?.url;
-  if (!safeUrl(u)) throw new Error("لم يصل رابط صالح من الخادم"); return u;
+  if (r.status === 404 || r.status === 405) throw new Error("خدمة الرفع غير منشورة بعد (مجلد api)");
+  if (!r.ok) throw new Error(j.error || ("فشل الرفع (" + r.status + ")"));
+  if (!safeUrl(j.url)) throw new Error("لم يصل رابط صالح من الخادم"); return j.url;
 }
 function attachUpload(sel, kind) {
   const inp = $(sel); if (!inp || inp.dataset.up) return; inp.dataset.up = "1";
   const w = document.createElement("div"); w.className = "upl";
-  w.innerHTML = '<button type="button" class="btn soft sm">رفع من جهازي</button><span>JPG · PNG · WebP · GIF حتى 7MB</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>';
+  w.innerHTML = '<button type="button" class="btn soft sm">رفع من جهازي</button><span>JPG · PNG · WebP · GIF حتى 4MB</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>';
   inp.after(w);
   const fr = document.createElement("div"); fr.className = "pvf" + (kind === "avatar" ? " round" : ""); fr.innerHTML = '<img alt=""><span class="tag"></span>'; w.after(fr);
   const im = fr.querySelector("img"), tag = fr.querySelector(".tag"); let cur = "", tm;
@@ -1129,10 +1134,7 @@ function attachUpload(sel, kind) {
   if (kind === "game") { const pl = $("#gPlay"); if (pl) { pl.addEventListener("input", sched); pl.addEventListener("change", show); } }
   show();
   const btn = w.querySelector("button"), file = w.querySelector("input");
-  btn.onclick = () => {
-    if (!(localStorage.getItem("amg_imgkey") || IMG_API.key)) { window.open(IMG_API.site, "_blank", "noopener"); toast("ارفع صورتك في imagg.cc ثم الصق الرابط المباشر هنا"); return; }
-    file.click();
-  };
+  btn.onclick = () => file.click();
   file.onchange = async () => {
     const f = file.files[0]; if (!f) return; btn.disabled = true; btn.textContent = "جارٍ الرفع...";
     try { const u = await uploadImg(f); inp.value = u; inp.dispatchEvent(new Event("input")); toast("تم الرفع وإنشاء الرابط"); }
