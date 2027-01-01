@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content, maximum-scale=1, minimum-scale=1, user-scalable=no">
 <title>ألعاب أمقزرنت | AMGZRNT GAME</title>
 <meta name="description" content="متجر ألعاب أمقزرنت — اكتشف، حمّل، قيّم، وانشر لعبتك">
 <meta name="theme-color" content="#f3eadb">
@@ -454,6 +454,21 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .prows{margin:0 20px}.prow{display:flex;align-items:center;gap:10px;width:100%;padding:15px 16px;text-align:right;border-bottom:1px solid var(--line);transition:background .2s}.prow:last-child{border-bottom:0}.prow:active{background:var(--fill)}.prow .t{flex:1;font-weight:800;font-size:15.5px}.prow .v{color:var(--accent);font-weight:800;font-size:14.5px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prow .v.mut{color:var(--sub);font-weight:600}.prow i{font-style:normal;color:var(--sub);font-size:22px;line-height:1}
 .psec h3 small{font-size:12px;color:var(--sub);font-family:var(--sans);font-weight:600}.pfi{width:84px;height:56px;border-radius:12px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}#pSrcCard{padding:10px 20px 0}
 .irow{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:14.5px}.irow:last-child{border-bottom:0}.irow span{color:var(--sub)}.irow b{font-weight:800;text-align:left}
+
+.pbar2{position:absolute!important;left:0;right:0;bottom:0;z-index:5;margin:0!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important}.pbar2 .btn{height:50px;font-size:16px}.pub{padding-bottom:96px!important}
+.as-box{max-width:400px!important;padding:10px 12px calc(12px + env(safe-area-inset-bottom))!important;gap:7px!important}
+.as-pill{padding:12px 18px!important;font-size:15.5px!important;gap:10px!important;box-shadow:0 6px 20px rgba(0,0,0,.3)!important}.as-pill .ai{width:22px!important;height:22px!important}.as-pill .ai .ic{width:20px!important;height:20px!important}.as-pill small{font-size:12px!important}.as-title{font-size:13px!important}.as-inp{font-size:15.5px!important;padding:13px 16px!important;border-radius:20px!important}textarea.as-inp{min-height:96px!important}
+
+html,body{overflow:hidden;overflow:clip}#app{overflow:hidden;overflow:clip}
+.ov.open.closing{animation:pushOut .33s var(--ease) forwards}@keyframes pushOut{to{transform:translateX(-45%);opacity:0}}
+.page,.ovbody,.sheet,.as-box,.chips,.pshots{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.chips,.pshots,.adrow{scroll-snap-type:x proximity;scroll-padding-inline:20px}.chip,.ps{scroll-snap-align:start}.adc{scroll-snap-align:center}
+.sheet{will-change:transform}.as-box,.ov,.page.on{will-change:transform,opacity}
+.tab,.chip,.get,.btn,.prow,.as-pill,.row,.fcard{touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,textarea,select{font-size:max(16px,1em)!important}.as-inp{font-size:16px!important}
 </style>
 </head>
 <body>
@@ -591,7 +606,8 @@ let tt; const toast = m => { const t = $("#toast"); t.textContent = m; t.classLi
 const openSheet = h => { $("#sheetBody").innerHTML = h; $("#scrim").classList.add("on"); $("#sheet").classList.add("on"); $("#sheet").scrollTop = 0; };
 const closeSheet = () => { $("#sheet").classList.remove("on"); $("#scrim").classList.remove("on"); };
 $("#scrim").onclick = closeSheet;
-let zTop = 60; const openOv = (id) => { const e = $("#" + id); e.style.zIndex = ++zTop; e.classList.add("open"); };
+let zTop = 60; const openOv = (id) => { const e = $("#" + id); clearTimeout(e._ct); e.classList.remove("closing"); e.style.zIndex = ++zTop; e.classList.add("open"); };
+const closeOv = id => { const e = $("#" + id); if (!e || !e.classList.contains("open")) return; e.classList.add("closing"); clearTimeout(e._ct); e._ct = setTimeout(() => { e.classList.remove("open", "closing"); if (id === "ovPanel") $("#ovPanel .pbar2")?.remove(); }, 330); };
 
 /* ---------- التنقل ---------- */
 function tab(n) {
@@ -604,7 +620,7 @@ $$(".tab").forEach(t => t.onclick = () => tab(t.dataset.tab));
 document.addEventListener("click", e => {
   if (e.target.closest("[data-acc]")) return openAccount();
   if (e.target.closest("[data-auth]")) return openAuth();
-  const b = e.target.closest("[data-back]"); if (b) $("#" + b.dataset.back).classList.remove("open");
+  const b = e.target.closest("[data-back]"); if (b) closeOv(b.dataset.back);
 });
 $("#dateTxt").textContent = new Date().toLocaleDateString("ar-SA", { weekday: "long", day: "numeric", month: "long" }).toUpperCase();
 
@@ -763,7 +779,7 @@ $("#q").oninput = renderSearch;
 function renderAll() { renderToday(); renderGamesTab(); renderLib(); if ($("#p-search").classList.contains("on")) renderSearch(); }
 
 /* ---------- المكتبة والتشغيل ---------- */
-function play(g) { if (g.price > 0 && !library[g.id] && !g.builtin) return checkout(g); openGameMenu(g); }
+function play(g) { if (g.price > 0 && !library[g.id] && !g.builtin) return checkout(g); playOpen = true; mountPlayer(g); }
 async function addLib(g) {
   library[g.id] = true;
   if (user) { try { await setDoc(doc(db, "users", user.uid, "library", g.id), { at: serverTimestamp(), name: g.name }); } catch (e) { console.warn(e); } }
@@ -817,7 +833,7 @@ async function loadReviews(g) {
 }
 
 /* ---------- لوحة المطوّر ---------- */
-function panel(title, html) { $("#panelTitle").textContent = title; $("#panelBody").innerHTML = html; openOv("ovPanel"); $("#panelBody").scrollTop = 0; }
+function panel(title, html) { $("#ovPanel .pbar2")?.remove(); $("#panelTitle").textContent = title; $("#panelBody").innerHTML = html; openOv("ovPanel"); $("#panelBody").scrollTop = 0; }
 async function openDev() {
   if (!user) return openAuth();
   panel("لوحة المطوّر", `<div class="pad" style="padding-top:16px">${isDev() ? `<button class="btn" id="newG">+ نشر لعبة جديدة</button>` : `<div class="card" style="margin:0"><b>حوّل حسابك إلى مطوّر</b><p>حسابك الحالي حساب لاعب. فعّل حساب المطوّر لتنشر ألعابك.</p><button class="btn" id="upg" style="margin-top:12px">أصبح مطوّرًا</button></div>`}</div><div class="sh"><h2>ألعابي</h2></div><div id="myG"></div>`);
@@ -853,11 +869,11 @@ function gameForm(g) {
     <div class="psec"><h3>عن اللعبة</h3><textarea class="pdesc" id="gDesc" maxlength="800" placeholder="اكتب وصفًا يجذب اللاعبين...">${esc(g?.desc || "")}</textarea></div>
     <div class="psec"><h3>ملف اللعبة</h3><div class="group prows" id="pRows3"></div><div id="pSrcCard"></div></div>
     <p class="hint" style="padding:0 20px">تُراجع اللعبة من فريق الدعم قبل ظهورها في المتجر.</p>
-    <div class="pbar2"><button class="btn" id="gSave">${g ? "حفظ وإعادة للمراجعة" : "انشر لعبتك"}</button></div>
   </div>`);
+  { const bar = document.createElement("div"); bar.className = "pbar2"; bar.innerHTML = `<button class="btn" id="gSave">${g ? "حفظ وإعادة للمراجعة" : "انشر لعبتك"}</button>`; $("#ovPanel").appendChild(bar); }
   const pick = multi => new Promise(res => { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.multiple = !!multi; i.onchange = () => res([...i.files]); i.click(); });
   const pickAny = () => new Promise(res => { const i = document.createElement("input"); i.type = "file"; i.multiple = true; i.onchange = () => res([...i.files]); i.click(); });
-  const err = t => { const e = $("#gErr"); e.textContent = t; e.classList.toggle("on", !!t); if (t) e.scrollIntoView({ block: "center", behavior: "smooth" }); };
+  const err = t => { const e = $("#gErr"); e.textContent = t; e.classList.toggle("on", !!t); if (t) $("#panelBody").scrollTo({ top: Math.max(0, e.offsetTop - 80), behavior: "smooth" }); };
   const val = k => {
     switch (k) {
       case "cat": return CATS[st.cat]; case "age": return (AGES.find(a => a[0] === st.age) || [])[1];
@@ -1396,7 +1412,7 @@ function promptSheet(o) {
     const bg = document.createElement("div"); bg.className = "as-bg";
     const tag = o.multiline ? "textarea" : "input";
     bg.innerHTML = `<div class="as-box">${o.title ? `<div class="as-title">${esc(o.title)}</div>` : ""}<${tag} class="as-inp" ${o.multiline ? "" : `type="${o.type || "text"}" inputmode="${o.type === "number" ? "decimal" : "text"}"`} ${o.type === "url" ? 'dir="ltr"' : ""} maxlength="${o.multiline ? 400 : 200}" placeholder="${esc(o.placeholder || "")}">${o.multiline ? esc(o.value || "") : ""}</${tag}>${o.hint ? `<div class="as-hint">${esc(o.hint)}</div>` : ""}<button type="button" class="as-pill primary" data-a="ok"><span class="al">حفظ</span></button><button type="button" class="as-pill cancel" data-a="no"><span class="ai">${ICO.x}</span><span class="al">إلغاء</span></button></div>`;
-    $("#app").appendChild(bg); const inp = bg.querySelector(".as-inp"); if (!o.multiline) inp.value = o.value ?? ""; requestAnimationFrame(() => { bg.classList.add("on"); setTimeout(() => inp.focus(), 250); });
+    $("#app").appendChild(bg); const inp = bg.querySelector(".as-inp"); if (!o.multiline) inp.value = o.value ?? ""; requestAnimationFrame(() => { bg.classList.add("on"); setTimeout(() => inp.focus({ preventScroll: true }), 300); });
     let done = false; const close = v => { if (done) return; done = true; bg.classList.remove("on"); setTimeout(() => bg.remove(), 420); res(v); };
     bg.onclick = e => { const b = e.target.closest(".as-pill"); if (b) close(b.dataset.a === "ok" ? inp.value : null); else if (e.target === bg) close(null); };
     inp.addEventListener("keydown", e => { if (e.key === "Enter" && !o.multiline) close(inp.value); });
@@ -1419,6 +1435,23 @@ async function openGameMenu(g) {
   else if (r.id === "out") { const u = g.bundle ? playLink(g) : safeUrl(g.playUrl); if (u) window.open(u, "_blank", "noopener"); else toast("رابط غير صالح"); }
   else if (r.id === "inst") startInstall(g);
   else shareGame(g);
+}
+
+/* ===== شاشة ثابتة: لا تكبير ولا تصغير ===== */
+["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+{ let lt = 0; document.addEventListener("touchend", e => { const n = Date.now(); if (n - lt < 320 && !e.target.closest("input,textarea,select")) e.preventDefault(); lt = n; }, { passive: false }); }
+document.addEventListener("wheel", e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "0"].includes(e.key)) e.preventDefault(); });
+/* ===== صقل الواجهة: منع انزياح التطبيق، سحب لإغلاق الورقة ===== */
+{
+  const app = $("#app"), reset = () => { if (app.scrollTop) app.scrollTop = 0; if (app.scrollLeft) app.scrollLeft = 0; const se = document.scrollingElement; if (se && (se.scrollTop || se.scrollLeft)) se.scrollTo(0, 0); };
+  app.addEventListener("scroll", reset, { passive: true }); addEventListener("scroll", reset, { passive: true });
+  if (window.visualViewport) visualViewport.addEventListener("resize", () => setTimeout(reset, 50));
+  const sh = $("#sheet"); let y0 = null, dy = 0;
+  sh.addEventListener("touchstart", e => { if (sh.scrollTop <= 0 && !e.target.closest("input,textarea,select")) y0 = e.touches[0].clientY; }, { passive: true });
+  sh.addEventListener("touchmove", e => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); if (dy > 0) { sh.style.transition = "none"; sh.style.transform = `translateY(${dy}px)`; } }, { passive: true });
+  sh.addEventListener("touchend", () => { if (y0 == null) return; sh.style.transition = ""; sh.style.transform = ""; if (dy > 100) closeSheet(); y0 = null; dy = 0; });
 }
 
 /* ===== معرض صور اللعبة ===== */
