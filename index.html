@@ -14,8 +14,7 @@
     var id = new URLSearchParams(location.search).get("play");
     if (!id) return fallback();
     var name = "لعبة", dir = location.origin + location.pathname.replace(/[^\/]*$/, "");
-    if (id === "rainy-castle") name = "القلعة الممطرة 3D";
-    else {
+    {
       var k = "amg_cache";
       var c = JSON.parse(localStorage.getItem(k) || "{}");
       (c.games || []).forEach(function (g) { if (g.id === id) name = g.name; });
@@ -445,6 +444,24 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .supbox{margin:6px 20px 0;padding:14px 16px;border-radius:24px;background:linear-gradient(100deg,rgba(184,116,26,.14),rgba(184,116,26,.04));border:1px solid var(--amber)}
 .supbox b{display:flex;align-items:center;gap:8px;font-size:15px}.supbox p{font-size:13.5px;color:var(--sub);line-height:1.8;margin:4px 0 10px;white-space:pre-wrap}
 .heart{color:var(--red)}
+
+.pub{padding-bottom:10px}.pcov{position:relative;margin:14px 16px 0;border-radius:26px;overflow:hidden;aspect-ratio:16/9;background:var(--fill);border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center;color:var(--accent)}
+.pcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.pcov.has{border-style:solid}.pcov.has img{display:block}.pcov.has .ph{display:none}.pcov .ph b{display:block;font-size:17px}.pcov .ph small{color:var(--sub);font-size:12px}
+.pcx{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:none;z-index:2}.pcov.has .pcx{display:block}
+.phead{display:flex;gap:14px;padding:16px 18px 6px;align-items:center}.pic{position:relative;flex:none;width:92px;height:92px;border-radius:22px;background:var(--fill);border:2px dashed var(--line);overflow:hidden;font-size:30px;color:var(--accent);display:flex;align-items:center;justify-content:center}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.pic.has{border-style:solid}.pic.has img{display:block}.pic.has span{display:none}
+.pmeta{flex:1;min-width:0}.pname{width:100%;font:inherit;font-family:var(--serif);font-size:26px;font-weight:700;border:0;border-bottom:1.5px dashed var(--line);background:transparent;color:var(--text);outline:none;padding:4px 0}.pmeta small{display:block;color:var(--sub);margin:4px 0 8px;font-size:12.5px}
+.pget{display:inline-block;padding:7px 22px;border-radius:999px;background:var(--get-bg);color:var(--accent);font-weight:800;font-size:14px}
+.psec{padding:8px 0}.psec h3{font-family:var(--serif);font-size:21px;padding:10px 20px 2px}.pchips{padding:8px 20px 4px}
+.pshots{display:flex;gap:10px;overflow-x:auto;padding:8px 20px;scrollbar-width:none}.pshots::-webkit-scrollbar{display:none}
+.ps{position:relative;flex:none;width:120px;height:190px;border-radius:18px;overflow:hidden;background:var(--fill);border:1px solid var(--line)}.ps img{width:100%;height:100%;object-fit:cover}
+.ps button.x{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff}.ps.add{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--line);color:var(--accent);font-size:28px}.ps.add small{font-size:12px}
+.pshots.ro img{flex:none;height:230px;width:auto;border-radius:18px;border:1px solid var(--line);background:var(--fill)}.pbadges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.pdesc{display:block;width:calc(100% - 40px);margin:6px 20px;min-height:120px;font:inherit;font-size:15.5px;line-height:1.9;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;color:var(--text);outline:none;resize:vertical}
+.psrc{display:flex;gap:10px;padding:8px 20px}.psrc button{flex:1;padding:14px 10px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);text-align:center}.psrc button b{display:block;margin-bottom:2px}.psrc button small{color:var(--sub);font-size:12px}.psrc button.on{border-color:var(--accent);background:var(--get-bg)}
+#gUrlBox,#gZipBox{padding:4px 20px}.ptog{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:2px 2px 10px;color:var(--sub)}
+.plink{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px}.plink img{width:84px;height:56px;border-radius:12px;object-fit:cover;background:var(--fill);flex:none}.plink div{flex:1;min-width:0}.plink b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plink small{color:var(--sub);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.plink .btn{width:auto;padding:0 14px;flex:none}
+.pdet{margin:6px 20px}.pdet summary{cursor:pointer;color:var(--accent);font-weight:700;padding:8px 0}.pbar2{position:sticky;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);margin-top:10px}.pub .err{margin:10px 20px}
 </style>
 </head>
 <body>
@@ -480,8 +497,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 
 <!-- بحث -->
 <section class="page" id="p-search">
-  <div class="top"><div><h1>بحث</h1></div><button class="avatar guest" data-acc aria-label="الحساب"></button></div>
-  <label class="sbox"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="q" type="search" placeholder="الألعاب، المطوّرون، التصنيفات" autocomplete="off"></label>
+  <div class="top"><div><small>الجديد والعروض والبحث</small><h1>اكتشف</h1></div><button class="avatar guest" data-acc aria-label="الحساب"></button></div>
+  <label class="sbox"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="q" type="search" placeholder="ابحث عن لعبة أو مطوّر أو تصنيف" autocomplete="off"></label>
   <div class="chips" id="chips"></div>
   <div class="group" id="sRows" style="margin-top:14px"></div>
   <div class="empty hidden" id="sEmpty">لا نتائج مطابقة.</div>
@@ -495,9 +512,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <nav class="tabbar">
   <button class="tab on" data-tab="today"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 9h8M8 13h5"/></svg>اليوم</button>
   <button class="tab" data-tab="games"><svg class="ic" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5-1.4 0-2.6-.6-3.5-1.5h-3C9.600 17.400 8.400 18 7 18a5 5 0 0 1-5-5c0-2.800 2.200-5 5-5Z"/><path d="M7.500 11v4M5.500 13h4"/></svg>الألعاب</button>
-  <button class="tab" data-tab="devs"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.500 3-5.500 6.500-5.500s6.500 2 6.500 5.500M16 4.500a3.500 3.500 0 0 1 0 7M18 14.800c2 .7 3.500 2.300 3.500 5.200"/></svg>المطوّرون</button>
   <button class="tab" data-tab="lib"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5-9 5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>مكتبتي</button>
-  <button class="tab" data-tab="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>بحث</button>
+  <button class="tab" data-tab="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>اكتشف</button>
 </nav>
 
 <!-- صفحة المنتج -->
@@ -549,21 +565,23 @@ try { app = initializeApp(firebaseConfig); if (APPCHECK_KEY && initializeAppChec
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+const safeImg = u => safeUrl(u) || ((typeof u === "string" && u.length <= 200000 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)) ? u : "");
+const imgVal = sel => { const e = $(sel); return e ? (e.dataset.data || safeImg(e.value.trim())) : ""; };
+const coverOf = g => safeImg(g.cover) || thumbOf(g);
 const CATS = { action: "أكشن", horror: "رعب", puzzle: "ألغاز", racing: "سباقات", adventure: "مغامرات", other: "أخرى" };
 const CAT_GRAD = { action: ["#c0602f", "#5e1f0d"], horror: ["#4a3560", "#150f1d"], puzzle: ["#2b7a74", "#0e3330"], racing: ["#d1a043", "#6b3f12"], adventure: ["#5e8a45", "#1f3516"], other: ["#a46a4c", "#3a2118"] };
 const CAT_ICON = { action: "M13 2 4.500 13.500H11L9.500 22 19 10h-6.500Z", horror: "M12 3a7 7 0 0 0-7 7v11l3-2 2 2 2-2 2 2 2-2 3 2V10a7 7 0 0 0-7-7ZM9.500 10h.01M14.500 10h.01", puzzle: "M9 4a2 2 0 1 1 4 0h4a1 1 0 0 1 1 1v4a2 2 0 1 0 0 4v4a1 1 0 0 1-1 1h-4a2 2 0 1 1-4 0H5a1 1 0 0 1-1-1v-4a2 2 0 1 0 0-4V5a1 1 0 0 1 1-1Z", racing: "M5 16 6.600 8.500A2 2 0 0 1 8.600 7h6.800a2 2 0 0 1 2 1.500L19 16M4 16h16v3.500H4Z", adventure: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM15.500 8.500l-2 5-5 2 2-5Z", other: "m12 3 2.500 5.300 5.500.7-4 4 1 5.700-5-2.800-5 2.800 1-5.700-4-4 5.500-.7Z" };
 const STATUS = { pending: "قيد المراجعة", approved: "منشورة", rejected: "مرفوضة", suspended: "موقوفة" };
 const ROLE = { user: "لاعب", developer: "مطوّر", support: "فريق الدعم", admin: "المالك" };
-const BUILTIN = { devId: "amgzrnt", id: "rainy-castle", name: "القلعة الممطرة 3D", desc: "لعبة أكشن ورعب ثلاثية الأبعاد بمنظور الشخص الثالث. تقدّم داخل قلعة ليلية تحت المطر والبرق، قابل التاجر، حلّ الألغاز، واحفظ تقدّمك عند الآلة الكاتبة.\n\n• سبع مراحل\n• تاجر للأسلحة والذخيرة\n• تحكم جوال خفيف", category: "horror", imageUrl: "game-icon-192.png", playUrl: "game.html", downloadUrl: "rainy-castle-pwa.zip", devName: "أمقزرنت", status: "approved", builtin: true, downloads: 0 };
 
 let user = null, profile = null, games = [], ratings = {}, library = {}, cat = "all", gamesCat = "all";
 const isStaff = () => profile && ["support", "admin"].includes(profile.role);
 const isDev = () => profile && ["developer", "admin"].includes(profile.role);
-const all = () => [BUILTIN, ...games];
+const all = () => games;
 const avg = id => ratings[id] ? ratings[id].sum / ratings[id].n : 0;
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const grad = g => { const c = CAT_GRAD[g.category] || CAT_GRAD.other; return `linear-gradient(135deg,${c[0]},${c[1]})`; };
-const thumbOf = g => g.imageUrl || ("https://image.thum.io/get/width/600/crop/600/" + g.playUrl);
+const thumbOf = g => safeImg(g.icon) || g.imageUrl || safeImg(g.cover) || (g.playUrl ? "https://image.thum.io/get/width/600/crop/600/" + g.playUrl : "");
 const stars = v => `<span class="stars">${"★".repeat(Math.round(v))}${"☆".repeat(5 - Math.round(v))}</span>`;
 const errMsg = e => ({
   "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحة", "auth/wrong-password": "كلمة المرور غير صحيحة",
@@ -708,8 +726,8 @@ function row(g, rank) {
   return `<div class="row" data-g="${esc(g.id)}">${rank ? `<span class="rk">${rank}</span>` : ""}${icon(g, 64)}<div class="mid"><b>${esc(g.name)}</b><span class="s">${esc(CATS[g.category] || "")} · ${esc(g.devName || "")}${g.isBeta ? ' <span class="betab">تجريبية</span>' : ""}</span><div class="st">${a ? stars(a) + " " + a.toFixed(1) : '<span class="new">جديدة</span>'}</div></div>${getBtn(g)}</div>`;
 }
 function feature(g, label) {
-  const bg = `<div style="position:absolute;inset:0;background:${grad(g)}"></div><img class="bgimg" src="${esc(thumbOf(g))}" alt="" onerror="this.remove()">`;
-  return `<div class="fcard" data-g="${esc(g.id)}">${bg}<img class="big" src="${esc(thumbOf(g))}" alt="" onerror="this.remove()"><div class="cap"><small>${label}</small><h2>${esc(g.name)}</h2></div><div class="bar">${icon(g, 44)}<div class="t"><b>${esc(g.name)}</b><span>${esc(CATS[g.category] || "")}</span></div>${getBtn(g)}</div></div>`;
+  const bg = `<div style="position:absolute;inset:0;background:${grad(g)}"></div><img class="bgimg" src="${esc(coverOf(g))}" alt="" onerror="this.remove()">`;
+  return `<div class="fcard" data-g="${esc(g.id)}">${bg}<img class="big" src="${esc(coverOf(g))}" alt="" onerror="this.remove()"><div class="cap"><small>${label}</small><h2>${esc(g.name)}</h2></div><div class="bar">${icon(g, 44)}<div class="t"><b>${esc(g.name)}</b><span>${esc(CATS[g.category] || "")}</span></div>${getBtn(g)}</div></div>`;
 }
 function bind(root = document) {
   root.querySelectorAll("[data-g]").forEach(el => el.onclick = e => { if (e.target.closest("[data-get]")) return; openProd(el.dataset.g); });
@@ -741,10 +759,11 @@ function renderLib() {
   $("#libEmpty").classList.toggle("hidden", !!o.length); bind($("#p-lib"));
 }
 function renderSearch() {
-  $("#chips").innerHTML = [["all", "الكل"], ["beta", "تجريبية"], ...Object.entries(CATS)].map(([k, v]) => `<button class="chip ${cat === k ? "on" : ""}" data-k="${k}">${v}</button>`).join("");
+  $("#chips").innerHTML = [["all", "الكل"], ["new", "الجديد"], ["deals", "العروض"], ["beta", "تجريبية"], ...Object.entries(CATS)].map(([k, v]) => `<button class="chip ${cat === k ? "on" : ""}" data-k="${k}">${v}</button>`).join("");
   $$("#chips .chip").forEach(c => c.onclick = () => { cat = c.dataset.k; renderSearch(); });
   const q = $("#q").value.trim().toLowerCase();
-  const l = vis().filter(g => (cat === "all" || (cat === "beta" ? g.isBeta : g.category === cat)) && (!q || (g.name + g.desc + (g.devName || "") + (CATS[g.category] || "")).toLowerCase().includes(q)));
+  let l = vis().filter(g => (cat === "all" || cat === "new" || (cat === "deals" ? !(g.price > 0) && !g.isBeta : cat === "beta" ? g.isBeta : g.category === cat)) && (!q || (g.name + g.desc + (g.devName || "") + (CATS[g.category] || "")).toLowerCase().includes(q)));
+  if (cat === "new") l = [...l].sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)).slice(0, 12);
   $("#sRows").innerHTML = l.map(g => row(g)).join(""); $("#sRows").classList.toggle("hidden", !l.length); $("#sEmpty").classList.toggle("hidden", !!l.length);
   bind($("#p-search"));
 }
@@ -752,7 +771,7 @@ $("#q").oninput = renderSearch;
 function renderAll() { renderToday(); renderGamesTab(); renderLib(); if ($("#p-search").classList.contains("on")) renderSearch(); }
 
 /* ---------- المكتبة والتشغيل ---------- */
-function play(g) { if (g.price > 0 && !library[g.id] && !g.builtin) return checkout(g); const u = g.builtin ? g.playUrl : safeUrl(g.playUrl); if (!u) return toast("رابط غير صالح"); window.open(u, "_blank", "noopener"); }
+function play(g) { if (g.price > 0 && !library[g.id] && !g.builtin) return checkout(g); const u = g.bundle ? gameLink(g) : (g.builtin ? g.playUrl : safeUrl(g.playUrl)); if (!u) return toast("رابط غير صالح"); window.open(u, "_blank", "noopener"); }
 async function addLib(g) {
   library[g.id] = true;
   if (user) { try { await setDoc(doc(db, "users", user.uid, "library", g.id), { at: serverTimestamp(), name: g.name }); } catch (e) { console.warn(e); } }
@@ -773,7 +792,7 @@ async function openProd(id) {
     <div class="cell"><small>التصنيف</small><b>${esc(CATS[g.category] || "أخرى")}</b><span>ألعاب</span></div>
     <div class="cell"><small>التحميلات</small><b>${g.downloads || 0}</b><span>تحميل</span></div>
     <div class="cell"><small>المطوّر</small><b style="font-size:15px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.devName || "—")}</b><span>ناشر</span></div></div>
-  ${g.builtin ? "" : `<div class="shot"><img src="${esc(thumbOf(g))}" alt="" onerror="this.remove()"></div>`}
+  <div class="shot"><img src="${esc(coverOf(g))}" alt="" onerror="this.remove()"></div><div id="pGal">${g.age ? `<div class="pad pbadges"><span class="badge">الفئة العمرية ${g.age === "3" ? "للجميع" : "+" + esc(g.age)}</span> <span class="badge">${esc(CATS[g.category] || "")}</span></div>` : ""}</div>
   <div class="sh"><h2>الوصف</h2></div><div class="desc">${esc(g.desc)}</div>
   ${g.downloadUrl ? `<div class="pad" style="margin-top:14px"><a class="btn soft" id="pFile" href="${esc(g.builtin ? g.downloadUrl : safeUrl(g.downloadUrl))}" target="_blank" rel="noopener" download>تحميل ملف اللعبة</a></div>` : ""}
   <div class="sh"><h2>التقييمات والمراجعات</h2></div><div id="rSum"></div>
@@ -781,7 +800,7 @@ async function openProd(id) {
   <div class="sh"><h2>المراجعات</h2></div><div id="rList"><div class="pad"><div class="skel"></div></div></div>`;
   openOv("ovProd"); b.scrollTop = 0; $$("#prodBody [data-dev]").forEach(x => x.onclick = () => openDevPage(x.dataset.dev));
   $("#pGet").onclick = async () => { if (library[g.id]) return play(g); if (g.price > 0) return checkout(g); await addLib(g); $("#pGet").textContent = "فتح"; toast("تمت الإضافة إلى مكتبتك"); };
-  $("#pShare").onclick = async () => { const u = safeUrl(g.playUrl) || location.href; try { navigator.share ? await navigator.share({ title: g.name, url: u }) : (await navigator.clipboard.writeText(u), toast("نُسخ الرابط")); } catch { } };
+  $("#pShare").onclick = async () => { const u = g.bundle || safeUrl(g.playUrl) ? gameLink(g) : location.href; try { navigator.share ? await navigator.share({ title: g.name, url: u }) : (await navigator.clipboard.writeText(u), toast("نُسخ الرابط")); } catch { } };
   const f = $("#pFile"); if (f) f.onclick = () => addLib(g);
   loadReviews(g);
 }
@@ -822,32 +841,125 @@ async function openDev() {
   } catch (e) { box.innerHTML = `<div class="empty">${esc(errMsg(e))}</div>`; }
 }
 function gameForm(g) {
-  openSheet(`<h3>${g ? "تعديل اللعبة" : "نشر لعبة"}</h3><div class="err" id="gErr"></div>
-  <label class="lbl">اسم اللعبة</label><input class="f" id="gName" maxlength="60" value="${esc(g?.name || "")}">
-  <label class="lbl">الوصف</label><textarea class="f" id="gDesc" maxlength="800">${esc(g?.desc || "")}</textarea>
-  <label class="lbl">التصنيف</label><select class="f" id="gCat">${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${g?.category === k ? "selected" : ""}>${v}</option>`).join("")}</select>
-  <label class="lbl">رابط اللعبة</label><input class="f" id="gPlay" dir="ltr" placeholder="https://my-game.netlify.app" value="${esc(g?.playUrl || "")}">
-  <label class="lbl">رابط صورة اللعبة المباشر</label><input class="f" id="gImg" dir="ltr" placeholder="https://i.postimg.cc/xxxx/game.png" value="${esc(g?.imageUrl || "")}">
-  <p class="hint">اضغط «رفع صورة من الجهاز» وسيُحفظ الرابط تلقائيًا، أو الصق رابطًا مباشرًا. إن تركته فارغًا تؤخذ لقطة تلقائية من رابط اللعبة.</p>
-  <img class="preview" id="gPrev" alt="">
-  <label class="lbl">نوع النشر</label><select class="f" id="gBeta"><option value="0">نسخة كاملة</option><option value="1" ${g?.isBeta ? "selected" : ""}>نسخة تجريبية (Beta)</option></select>
-  <textarea class="f" id="gBetaN" maxlength="400" placeholder="للنسخة التجريبية: ما الجديد وما المشاكل المعروفة؟">${esc(g?.betaNotes || "")}</textarea>
-  <label class="lbl">السعر بالريال (0 = مجانية)</label><input class="f" id="gPrice" type="number" min="0" max="999" step="0.5" inputmode="decimal" value="${esc(g?.price || 0)}">
-  <label class="lbl">رابط ملف التحميل (اختياري)</label><input class="f" id="gDl" dir="ltr" placeholder="https://... ZIP / APK" value="${esc(g?.downloadUrl || "")}">
-  <p class="hint">تُراجع اللعبة من فريق الدعم قبل ظهورها في المتجر.</p>
-  <button class="btn" id="gSave">${g ? "حفظ وإعادة للمراجعة" : "إرسال للمراجعة"}</button>`);
-  const prev = () => { const p = $("#gPrev"), u = safeUrl($("#gImg").value.trim()) || (safeUrl($("#gPlay").value.trim()) ? thumbOf({ playUrl: safeUrl($("#gPlay").value.trim()) }) : ""); if (u) { p.src = u; p.style.display = "block"; } else p.style.display = "none"; };
-  $("#gImg").oninput = prev; $("#gPlay").onchange = prev; prev();
-  $("#gSave").onclick = async () => {
-    const e = $("#gErr"), d = { name: $("#gName").value.trim(), desc: $("#gDesc").value.trim(), category: $("#gCat").value, playUrl: safeUrl($("#gPlay").value.trim()), imageUrl: safeUrl($("#gImg").value.trim()), downloadUrl: safeUrl($("#gDl").value.trim()), price: Math.max(0, Math.min(999, +$("#gPrice").value || 0)), isBeta: $("#gBeta").value === "1", betaNotes: $("#gBetaN").value.trim() };
-    const bad = !d.name ? "أدخل اسم اللعبة" : !d.desc ? "أدخل وصفًا" : !d.playUrl ? "رابط اللعبة غير صالح (يبدأ بـ https://)" : null;
-    if (bad) { e.textContent = bad; e.classList.add("on"); return; }
-    $("#gSave").disabled = true;
+  const st = { cover: g?.cover || "", icon: g?.icon || "", shots: [], age: g?.age || "3", cat: g?.category || "action", beta: !!g?.isBeta, mode: g?.bundle ? "zip" : "url", zip: null, free: !(g?.price > 0), dirty: false, shotsReady: !(g?.shotsN > 0) };
+  const AGES = [["3", "للجميع"], ["7", "+7"], ["12", "+12"], ["16", "+16"], ["18", "+18"]];
+  panel(g ? "تعديل اللعبة" : "نشر لعبتك", `<div class="pub">
+    <details class="pdet" id="pKeyBox"><summary>رابط تلقائي بجودة كاملة (اختياري — ImgBB)</summary><input class="f" id="gImgbb" dir="ltr" placeholder="ألصق مفتاح ImgBB API المجاني" value="${esc(getImgbbKey())}"><button type="button" class="btn soft sm" id="gImgbbSave" style="margin-bottom:8px">حفظ المفتاح</button><p class="hint">بدون مفتاح تُضغط الصور وتُحفظ كنص داخل المتجر. مع مفتاح تُرفع بجودتها الأصلية ويُحفظ الرابط فقط. المفتاح يبقى على جهازك ولا يُرسل لأمقزرنت.</p></details>
+    <div class="pcov" id="pCov"><img id="pCovImg" alt=""><div class="ph"><b>＋ غلاف اللعبة</b><small>اختياري · صورة عريضة تظهر أعلى صفحة لعبتك</small></div><button type="button" class="pcx" id="pCovX" aria-label="إزالة الغلاف">✕</button></div>
+    <div class="phead">
+      <button type="button" class="pic" id="pIc" aria-label="أيقونة اللعبة"><img id="pIcImg" alt=""><span>＋</span></button>
+      <div class="pmeta"><input class="pname" id="gName" maxlength="60" placeholder="اسم اللعبة" value="${esc(g?.name || "")}"><small>${esc(profile?.name || "مطوّر")} · اضغط المربع لأيقونة اللعبة</small><span class="pget" id="pGetP">تحميل</span></div>
+    </div>
+    <div class="err" id="gErr"></div>
+    <div class="psec"><h3>التصنيف</h3><div class="chips pchips" id="pCats"></div></div>
+    <div class="psec"><h3>الفئة العمرية</h3><div class="chips pchips" id="pAges"></div></div>
+    <div class="psec"><h3>نوع النشر والسعر</h3><div class="chips pchips" id="pType"></div>
+      <div style="padding:6px 20px 0"><textarea class="f hidden" id="gBN" maxlength="400" placeholder="ما الجديد في النسخة التجريبية وما المشاكل المعروفة؟">${esc(g?.betaNotes || "")}</textarea><input class="f hidden" id="gPrice" type="number" min="1" max="999" step="0.5" inputmode="decimal" placeholder="السعر بالريال" value="${g?.price > 0 ? esc(g.price) : ""}"></div></div>
+    <div class="psec"><h3>صور اللعبة</h3><div class="pshots" id="pShotsRow"></div><p class="hint" style="padding:0 20px">حتى 6 صور تظهر في صفحة اللعبة. تُضغط تلقائيًا وتُحفظ كنص.</p></div>
+    <div class="psec"><h3>عن اللعبة</h3><textarea class="pdesc" id="gDesc" maxlength="800" placeholder="اكتب وصفًا يجذب اللاعبين...">${esc(g?.desc || "")}</textarea></div>
+    <div class="psec"><h3>ملف اللعبة</h3>
+      <div class="psrc" id="pSrc"><button type="button" data-m="url"><b>🔗 رابط</b><small>لعبة مرفوعة على https</small></button><button type="button" data-m="zip"><b>📦 ملف ZIP</b><small>نرفعها ونشغّلها لك</small></button></div>
+      <div id="gUrlBox"><input class="f" id="gPlay" dir="ltr" placeholder="https://my-game.netlify.app" value="${esc(g?.playUrl || "")}">
+        <label class="ptog"><input type="checkbox" id="pAuto" checked><span>معاينة الرابط تلقائيًا (الاسم والصورة والوصف)</span></label>
+        <div class="plink hidden" id="pLink"><img alt=""><div><b></b><small></small></div><button type="button" class="btn soft sm" id="pUseCov">غلاف</button></div></div>
+      <div id="gZipBox" class="hidden"><button type="button" class="btn soft" id="gZipBtn">اختيار ملف ZIP</button><input type="file" id="gZipIn" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+        <p class="hint" id="gZipMsg">${g?.bundle ? "الملف الحالي محفوظ (" + Math.round((g.bundle.size || 0) / 1024) + "KB). اختر ملفًا جديدًا لاستبداله." : "ZIP فيه index.html وملفاتها حتى 3MB. تُؤخذ الأيقونة والاسم من ملف PWA تلقائيًا، وتُفتح بلعبتك برابط خاص داخل أمقزرنت."}</p></div>
+      <details class="pdet"><summary>رابط ملف تحميل (اختياري)</summary><input class="f" id="gDl" dir="ltr" placeholder="https://... ZIP / APK" value="${esc(g?.downloadUrl || "")}"></details>
+    </div>
+    <p class="hint" style="padding:0 20px">تُراجع اللعبة من فريق الدعم قبل ظهورها في المتجر.</p>
+    <div class="pbar2"><button class="btn" id="gSave">${g ? "حفظ وإعادة للمراجعة" : "انشر لعبتك"}</button></div>
+  </div>`);
+  const pick = multi => new Promise(res => { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.multiple = !!multi; i.onchange = () => res([...i.files]); i.click(); });
+  const err = t => { const e = $("#gErr"); e.textContent = t; e.classList.toggle("on", !!t); if (t) e.scrollIntoView({ block: "center", behavior: "smooth" }); };
+  const chip = (k, v, on) => `<button type="button" class="chip ${on ? "on" : ""}" data-k="${k}">${v}</button>`;
+  const renderCover = () => { const u = safeImg(st.cover); $("#pCov").classList.toggle("has", !!u); $("#pCovImg").src = u || ""; };
+  const renderIcon = () => { const u = safeImg(st.icon); $("#pIc").classList.toggle("has", !!u); $("#pIcImg").src = u || ""; };
+  const renderChips = () => {
+    $("#pCats").innerHTML = Object.entries(CATS).map(([k, v]) => chip(k, v, st.cat === k)).join("");
+    $("#pAges").innerHTML = AGES.map(([k, v]) => chip(k, v, st.age === k)).join("");
+    $("#pType").innerHTML = chip("full", "نسخة كاملة", !st.beta) + chip("beta", "تجريبية (Beta)", st.beta) + chip("free", "مجانية", st.free) + chip("paid", "مدفوعة", !st.free);
+    $("#gBN").classList.toggle("hidden", !st.beta); $("#gPrice").classList.toggle("hidden", st.free);
+    $("#pGetP").textContent = st.free ? "تحميل" : ($("#gPrice").value ? $("#gPrice").value + " ر.س" : "مدفوعة");
+    $$("#pCats .chip").forEach(c => c.onclick = () => { st.cat = c.dataset.k; renderChips(); });
+    $$("#pAges .chip").forEach(c => c.onclick = () => { st.age = c.dataset.k; renderChips(); });
+    $$("#pType .chip").forEach(c => c.onclick = () => { const k = c.dataset.k; if (k === "full") st.beta = false; else if (k === "beta") st.beta = true; else st.free = k === "free"; renderChips(); });
+  };
+  const renderShots = () => {
+    $("#pShotsRow").innerHTML = st.shots.map((d, i) => `<div class="ps"><img src="${esc(d)}" alt=""><button type="button" class="x" data-x="${i}" aria-label="حذف">✕</button></div>`).join("") + (st.shots.length < 6 ? `<button type="button" class="ps add" id="pAddShot">＋<small>أضف صورة</small></button>` : "");
+    $$("#pShotsRow [data-x]").forEach(b => b.onclick = () => { st.shots.splice(+b.dataset.x, 1); st.dirty = true; renderShots(); });
+    const a = $("#pAddShot"); if (a) a.onclick = async () => {
+      const fs = (await pick(true)).slice(0, 6 - st.shots.length); if (!fs.length) return; a.textContent = "...";
+      for (const f of fs) { try { st.shots.push(await smartImg(f, { w: 900, fit: "inside", max: 140000 })); st.dirty = true; } catch (e) { toast(e.message); } }
+      renderShots();
+    };
+  };
+  $("#pCov").onclick = async e => { if (e.target.closest("#pCovX")) { st.cover = ""; renderCover(); return; } const [f] = await pick(false); if (!f) return; try { st.cover = await smartImg(f, { w: 720, h: 405, fit: "cover", max: 70000 }); renderCover(); } catch (er) { toast(er.message); } };
+  $("#pIc").onclick = async () => { const [f] = await pick(false); if (!f) return; try { st.icon = await smartImg(f, { w: 192, h: 192, fit: "cover", max: 30000 }); renderIcon(); } catch (er) { toast(er.message); } };
+  $("#gImgbbSave").onclick = () => { const k = $("#gImgbb").value.trim(); try { k ? localStorage.setItem(IMGBB_LS, k) : localStorage.removeItem(IMGBB_LS); } catch { } toast(k ? "تم حفظ مفتاح ImgBB، ستُرفع الصور بجودة كاملة" : "أُزيل المفتاح، ستُضغط الصور وتُحفظ كنص"); };
+  $("#gPrice").oninput = renderChips;
+  renderCover(); renderIcon(); renderChips(); renderShots();
+  if (g?.shotsN > 0) getDocs(collection(db, "games", g.id, "shots")).then(sn => { st.shots = sn.docs.map(d => d.data()).sort((a, b) => a.i - b.i).map(x => x.d).filter(safeImg); st.shotsReady = true; renderShots(); }).catch(() => { st.shotsReady = true; });
+
+  const setMode = m => { st.mode = m; $$("#pSrc button").forEach(b => b.classList.toggle("on", b.dataset.m === m)); $("#gUrlBox").classList.toggle("hidden", m !== "url"); $("#gZipBox").classList.toggle("hidden", m !== "zip"); };
+  $$("#pSrc button").forEach(b => b.onclick = () => setMode(b.dataset.m)); setMode(st.mode);
+  const zmsg = (t, bad) => { const m = $("#gZipMsg"); m.textContent = t; m.style.color = bad ? "var(--red)" : ""; };
+  $("#gZipBtn").onclick = () => $("#gZipIn").click();
+  $("#gZipIn").onchange = async ev => {
+    const f = ev.target.files[0]; if (!f) return; zmsg("جارٍ قراءة الملف...");
     try {
-      if (g) await updateDoc(doc(db, "games", g.id), { ...d, status: "pending", rejectReason: "" });
-      else await addDoc(collection(db, "games"), { ...d, devId: user.uid, devName: profile.name, status: "pending", downloads: 0, rejectReason: "", createdAt: serverTimestamp() });
-      closeSheet(); toast("أُرسلت للمراجعة"); openDev();
-    } catch (er) { e.textContent = errMsg(er); e.classList.add("on"); $("#gSave").disabled = false; }
+      const z = await analyzeZip(f); st.zip = z;
+      if (!$("#gName").value.trim() && z.name) $("#gName").value = z.name.slice(0, 60);
+      if (!$("#gDesc").value.trim() && z.desc) $("#gDesc").value = z.desc.slice(0, 800);
+      if (z.icon && !st.icon) { st.icon = z.icon; renderIcon(); }
+      zmsg("✓ " + f.name + " · " + z.count + " ملفًا · " + Math.round(z.size / 1024) + "KB" + (z.hasPwa ? " · اكتُشف PWA" : "") + (z.icon ? " · أُخذت الأيقونة تلقائيًا" : ""));
+    } catch (er) { st.zip = null; zmsg(er.message || "ملف غير صالح", true); }
+  };
+  let tk = 0, meta = { img: "", logo: "" };
+  const linkPreview = async u => {
+    const my = ++tk, box = $("#pLink"); box.classList.remove("hidden"); box.querySelector("b").textContent = "جارٍ جلب المعاينة..."; box.querySelector("small").textContent = "";
+    let m = {};
+    try { const r = await fetch("https://api.microlink.io/?url=" + encodeURIComponent(u)); const j = await r.json(); if (j.status === "success" && j.data) m = { title: j.data.title || "", desc: j.data.description || "", image: j.data.image?.url || "", logo: j.data.logo?.url || "" }; } catch { }
+    if (my !== tk) return;
+    const img = safeUrl(m.image) || ("https://image.thum.io/get/width/720/crop/405/" + u); meta = { img, logo: safeUrl(m.logo) };
+    box.querySelector("img").src = img; box.querySelector("b").textContent = m.title || new URL(u).hostname; box.querySelector("small").textContent = m.desc || "لقطة تلقائية من الموقع";
+    if ($("#pAuto").checked) {
+      if (m.title && !$("#gName").value.trim()) $("#gName").value = m.title.slice(0, 60);
+      if (m.desc && !$("#gDesc").value.trim()) $("#gDesc").value = m.desc.slice(0, 800);
+      if (!st.cover) { st.cover = img; renderCover(); }
+      if (!st.icon && meta.logo) { st.icon = meta.logo; renderIcon(); }
+    }
+  };
+  $("#pUseCov").onclick = () => { if (meta.img) { st.cover = meta.img; renderCover(); toast("تم اختيار صورة الموقع غلافًا"); } };
+  let tm; const onLink = () => { clearTimeout(tm); tm = setTimeout(() => { const u = safeUrl($("#gPlay").value.trim()); if (u) linkPreview(u); else $("#pLink").classList.add("hidden"); }, 600); };
+  $("#gPlay").addEventListener("input", onLink); $("#gPlay").addEventListener("change", onLink);
+  if (!g && $("#gPlay").value) onLink();
+
+  $("#gSave").onclick = async () => {
+    err("");
+    const name = $("#gName").value.trim(), desc = $("#gDesc").value.trim(), play = safeUrl($("#gPlay").value.trim()), price = st.free ? 0 : Math.max(0, Math.min(999, +$("#gPrice").value || 0));
+    const bad = !name ? "اكتب اسم اللعبة" : !desc ? "اكتب وصفًا للعبة" : (st.mode === "url" && !play) ? "رابط اللعبة غير صالح (يبدأ بـ https://)" : (st.mode === "zip" && !st.zip && !g?.bundle) ? "اختر ملف ZIP للعبة" : (!st.free && !(price > 0)) ? "اكتب سعر اللعبة" : !st.shotsReady ? "انتظر تحميل صور اللعبة" : null;
+    if (bad) return err(bad);
+    const d = { name, desc, category: st.cat, age: st.age, playUrl: st.mode === "url" ? play : "", imageUrl: "", downloadUrl: safeUrl($("#gDl").value.trim()), price, isBeta: st.beta, betaNotes: st.beta ? $("#gBN").value.trim() : "", cover: safeImg(st.cover), icon: safeImg(st.icon) };
+    if (st.dirty || !g) d.shotsN = st.shots.length;
+    let extra = {};
+    if (st.zip) extra = { bundle: { n: Math.ceil(st.zip.b64.length / CHUNK), size: st.zip.size, v: Date.now() } };
+    else if (st.mode === "url") extra = { bundle: null };
+    const btn = $("#gSave"); btn.disabled = true; btn.textContent = "جارٍ النشر...";
+    let gid = g?.id;
+    try {
+      if (g) await updateDoc(doc(db, "games", g.id), { ...d, ...extra, status: "pending", rejectReason: "" });
+      else gid = (await addDoc(collection(db, "games"), { ...d, ...extra, devId: user.uid, devName: profile.name, status: "pending", downloads: 0, rejectReason: "", createdAt: serverTimestamp() })).id;
+      if (st.zip) {
+        try { await putChunks(gid, st.zip.b64, g?.bundle?.n, (i, n) => { btn.textContent = "جارٍ حفظ الملف " + i + "/" + n; }); }
+        catch (er) { if (!g) { try { await deleteDoc(doc(db, "games", gid)); } catch { } } throw er; }
+      }
+      if (st.dirty || !g) {
+        btn.textContent = "جارٍ حفظ الصور...";
+        for (let i = 0; i < st.shots.length; i++) await setDoc(doc(db, "games", gid, "shots", String(i)), { i, d: st.shots[i] });
+        for (let i = st.shots.length; i < (g?.shotsN || 0); i++) { try { await deleteDoc(doc(db, "games", gid, "shots", String(i))); } catch { } }
+      }
+      toast("أُرسلت للمراجعة"); openDev(); loadGames();
+    } catch (er) { err(errMsg(er)); btn.disabled = false; btn.textContent = g ? "حفظ وإعادة للمراجعة" : "انشر لعبتك"; }
   };
 }
 
@@ -866,9 +978,9 @@ async function loadSupport() {
     if (supTab === "pending" || supTab === "all") {
       const s = await getDocs(supTab === "pending" ? query(collection(db, "games"), where("status", "==", "pending")) : collection(db, "games"));
       const l = s.docs.map(d => ({ id: d.id, ...d.data() })); window.__adm = Object.fromEntries(l.map(g => [g.id, g]));
-      box.innerHTML = l.length ? l.map(g => `<div class="card"><div style="display:flex;gap:12px">${icon(g, 60)}<div style="flex:1;min-width:0"><b>${esc(g.name)}</b> <span class="badge ${esc(g.status)}">${STATUS[g.status]}</span><p>${esc(g.desc).slice(0, 140)}</p><p>${esc(g.devName)} · ${esc(CATS[g.category] || "")}</p><p dir="ltr" style="text-align:left;word-break:break-all">${esc(g.playUrl)}</p></div></div>
+      box.innerHTML = l.length ? l.map(g => `<div class="card"><div style="display:flex;gap:12px">${icon(g, 60)}<div style="flex:1;min-width:0"><b>${esc(g.name)}</b> <span class="badge ${esc(g.status)}">${STATUS[g.status]}</span><p>${esc(g.desc).slice(0, 140)}</p><p>${esc(g.devName)} · ${esc(CATS[g.category] || "")}</p><p dir="ltr" style="text-align:left;word-break:break-all">${esc(g.bundle ? "ملف ZIP محفوظ · " + Math.round((g.bundle.size || 0) / 1024) + "KB" : g.playUrl)}</p></div></div>
       <div class="acts-row"><button class="btn plain sm" data-v="${esc(g.id)}">فتح</button><button class="btn green sm" data-a="${esc(g.id)}">قبول</button><button class="btn red sm" data-r="${esc(g.id)}">رفض</button><button class="btn red sm" data-x="${esc(g.id)}">حذف</button></div></div>`).join("") : `<div class="empty">لا توجد ألعاب هنا.</div>`;
-      $$("[data-v]").forEach(b => b.onclick = () => { const u = safeUrl(window.__adm[b.dataset.v].playUrl); u && window.open(u, "_blank", "noopener"); });
+      $$("[data-v]").forEach(b => b.onclick = () => { const gg = window.__adm[b.dataset.v], u = gg.bundle ? gameLink(gg) : safeUrl(gg.playUrl); u && window.open(u, "_blank", "noopener"); });
       $$("[data-a]").forEach(b => b.onclick = async () => { await updateDoc(doc(db, "games", b.dataset.a), { status: "approved", rejectReason: "" }); { const g = window.__adm[b.dataset.a]; if (g) { sendNote(g.devId, "notice", "تم قبول لعبتك «" + g.name + "»", "لعبتك الآن منشورة في المتجر. بالتوفيق!"); logAct("قبول لعبة", g.name); } } toast("تم القبول"); loadSupport(); loadGames(); });
       $$("[data-r]").forEach(b => b.onclick = async () => { const r = prompt("سبب الرفض:"); if (r === null) return; await updateDoc(doc(db, "games", b.dataset.r), { status: "rejected", rejectReason: r }); { const g = window.__adm[b.dataset.r]; if (g) { sendNote(g.devId, "notice", "تم رفض لعبتك «" + g.name + "»", "السبب: " + r + "\nعدّل اللعبة وأعد إرسالها للمراجعة."); logAct("رفض لعبة", g.name, r); } } toast("تم الرفض"); loadSupport(); loadGames(); });
       $$("[data-x]").forEach(b => b.onclick = async () => { if (confirm("حذف اللعبة؟")) { await deleteDoc(doc(db, "games", b.dataset.x)); loadSupport(); loadGames(); } });
@@ -944,7 +1056,7 @@ function devList() {
   const ids = new Set(["amgzrnt", ...Object.keys(devs), ...games.map(g => g.devId).filter(Boolean)]);
   return [...ids].map(id => {
     const own = all().filter(g => g.devId === id), d = devs[id] || {};
-    return { id, name: d.name || own[0]?.devName || "مطوّر", tagline: d.tagline || "", avatar: okColor ? safeUrl(d.avatarUrl) : "", n: own.length, v: !!d.verified };
+    return { id, name: d.name || own[0]?.devName || "مطوّر", tagline: d.tagline || "", avatar: okColor ? safeImg(d.avatarUrl) : "", n: own.length, v: !!d.verified };
   }).sort((a, b) => b.v - a.v || b.n - a.n);
 }
 function davHtml(name, url, size) { return `<span class="dav" style="width:${size}px;height:${size}px;font-size:${size * .42}px">${esc([...name][0] || "؟")}${url ? `<img src="${esc(url)}" alt="" onerror="this.remove()">` : ""}</span>`; }
@@ -955,7 +1067,7 @@ function renderDevs() {
 }
 function openDevPage(id) {
   const d = devs[id] || {}, list = all().filter(g => g.devId === id), name = d.name || list[0]?.devName || "مطوّر";
-  const col = okColor(d.color) || "#a9782a", banner = safeUrl(d.bannerUrl), av = safeUrl(d.avatarUrl);
+  const col = okColor(d.color) || "#a9782a", banner = safeImg(d.bannerUrl), av = safeImg(d.avatarUrl);
   const dl = list.reduce((s, g) => s + (g.downloads || 0), 0), rated = list.filter(g => avg(g.id)), ar = rated.length ? rated.reduce((s, g) => s + avg(g.id), 0) / rated.length : 0;
   const lk = [[d.website, "الموقع", "M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"], [d.twitter, "X", "m4 4 16 16M20 4 4 20"], [d.youtube, "يوتيوب", "M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3ZM10 9l5 3-5 3Z"], [d.discord, "ديسكورد", "M5 6c2-1 4-1.500 7-1.500S17 5 19 6l2 10c-2 2-4 3-6 3l-1-2h-4l-1 2c-2 0-4-1-6-3Z"]].filter(x => safeUrl(x[0]));
   const b = $("#devPageBody");
@@ -987,7 +1099,7 @@ function devPageForm() {
   <label class="lbl">ديسكورد</label><input class="f" id="dDc" dir="ltr" placeholder="https://discord.gg/..." value="${esc(d.discord || "")}">
   <button class="btn" id="dSave">حفظ ومعاينة</button>`);
   $("#dSave").onclick = async () => {
-    const v = { name: profile.name, uid: user.uid, tagline: $("#dTag").value.trim(), welcome: $("#dWel").value.trim(), bio: $("#dBio").value.trim(), bannerUrl: safeUrl($("#dBan").value.trim()), avatarUrl: safeUrl($("#dAv").value.trim()), color: $("#dCol").value, website: safeUrl($("#dWeb").value.trim()), twitter: safeUrl($("#dTw").value.trim()), youtube: safeUrl($("#dYt").value.trim()), discord: safeUrl($("#dDc").value.trim()), updatedAt: serverTimestamp() };
+    const v = { name: profile.name, uid: user.uid, tagline: $("#dTag").value.trim(), welcome: $("#dWel").value.trim(), bio: $("#dBio").value.trim(), bannerUrl: imgVal("#dBan"), avatarUrl: imgVal("#dAv"), color: $("#dCol").value, website: safeUrl($("#dWeb").value.trim()), twitter: safeUrl($("#dTw").value.trim()), youtube: safeUrl($("#dYt").value.trim()), discord: safeUrl($("#dDc").value.trim()), updatedAt: serverTimestamp() };
     $("#dSave").disabled = true;
     try { await setDoc(doc(db, "developers", user.uid), v, { merge: true }); devs[user.uid] = { ...(devs[user.uid] || {}), ...v }; closeSheet(); toast("تم حفظ صفحتك"); openDevPage(user.uid); renderDevs(); }
     catch (e) { $("#dErr").textContent = errMsg(e); $("#dErr").classList.add("on"); $("#dSave").disabled = false; }
@@ -1088,37 +1200,174 @@ onAuthStateChanged(auth, async u => {
 });
 
 
-/* ===== رفع الصور من الجهاز إلى imagg.cc (رابط مباشر فقط، بلا تخزين في Firebase) ===== */
-const IMG_API = { url: "/api/upload" };
-async function shrinkImg(f) {
-  if (f.type === "image/gif" || f.size < 300 * 1024) return f;
-  try {
-    const bmp = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
-    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-    const b = await new Promise(r => c.toBlob(r, "image/webp", .88)); return b ? new File([b], "image.webp", { type: "image/webp" }) : f;
-  } catch { return f; }
+
+/* ===== ألعاب ZIP والجلب من الرابط ===== */
+const ZIP_MAX = 3 * 1024 * 1024, UNZ_MAX = 15 * 1024 * 1024, CHUNK = 600000;
+const gameLink = g => location.origin + location.pathname + "?play=" + encodeURIComponent(g.id);
+const MIMES = { html: "text/html", htm: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json", webmanifest: "application/json", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", ico: "image/x-icon", mp3: "audio/mpeg", ogg: "audio/ogg", wav: "audio/wav", m4a: "audio/mp4", mp4: "video/mp4", webm: "video/webm", woff: "font/woff", woff2: "font/woff2", ttf: "font/ttf", otf: "font/otf", txt: "text/plain", wasm: "application/wasm", glb: "model/gltf-binary", gltf: "model/gltf+json" };
+const mimeOf = n => MIMES[(n.split(".").pop() || "").toLowerCase()] || "application/octet-stream";
+const b64enc = u8 => { let r = ""; for (let i = 0; i < u8.length; i += 0x8000) r += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(r); };
+const b64dec = t => { const r = atob(t), u = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; };
+const txtOf = u8 => new TextDecoder().decode(u8);
+async function inflateRaw(u8) {
+  if (typeof DecompressionStream === "undefined") throw new Error("متصفحك لا يدعم فك الضغط، حدّثه");
+  const st = new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(st).arrayBuffer());
 }
-async function uploadImg(f) {
-  if (!/^image\/(jpeg|png|webp|gif)$/.test(f.type)) throw new Error("الصيغ المسموحة: JPG وPNG وWebP وGIF");
-  if (!user || !user.getIdToken) throw new Error("سجّل الدخول أولًا لرفع الصور");
-  const sm = await shrinkImg(f);
-  if (sm.size > 4 * 1024 * 1024) throw new Error("حجم الصورة أكبر من 4 ميجابايت");
-  const tok = await user.getIdToken();
-  let r; try { r = await fetch(IMG_API.url, { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": sm.type || "image/webp" }, body: sm }); } catch { throw new Error("تعذّر الاتصال بخدمة الرفع"); }
-  const j = await r.json().catch(() => ({}));
-  if (r.status === 404 || r.status === 405) throw new Error("خدمة الرفع غير منشورة بعد (مجلد api)");
-  if (!r.ok) throw new Error(j.error || ("فشل الرفع (" + r.status + ")"));
-  if (!safeUrl(j.url)) throw new Error("لم يصل رابط صالح من الخادم"); return j.url;
+async function unzip(buf) {
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  let e = buf.length - 22; while (e >= Math.max(0, buf.length - 65557) && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("ملف ZIP غير صالح");
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  if (n > 400) throw new Error("عدد الملفات كبير (الحد 400 ملف)");
+  const out = {}; let total = 0;
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error("ملف ZIP تالف");
+    const flag = dv.getUint16(p + 8, true), method = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), us = dv.getUint32(p + 24, true);
+    const nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = txtOf(buf.subarray(p + 46, p + 46 + nl)); p += 46 + nl + el + cl;
+    if (name.endsWith("/") || name.startsWith("__MACOSX/") || /(^|\/)\.DS_Store$/.test(name) || /(^|\/)\.\.(\/|$)/.test(name) || name.startsWith("/")) continue;
+    if (flag & 1) throw new Error("الملف محمي بكلمة مرور");
+    if (cs === 0xffffffff || us === 0xffffffff) throw new Error("ملفات ZIP64 غير مدعومة");
+    total += us; if (total > UNZ_MAX) throw new Error("حجم الملفات بعد الفك كبير (الحد 15MB)");
+    const ln = dv.getUint16(lo + 26, true), le = dv.getUint16(lo + 28, true), ds = lo + 30 + ln + le, raw = buf.subarray(ds, ds + cs);
+    if (method === 0) out[name] = raw.slice(); else if (method === 8) out[name] = await inflateRaw(raw); else throw new Error("طريقة ضغط غير مدعومة");
+  }
+  return out;
+}
+function findEntry(files) {
+  const hs = Object.keys(files).filter(n => /\.html?$/i.test(n)).sort((a, b) => a.split("/").length - b.split("/").length || a.length - b.length);
+  const entry = hs.find(n => /(^|\/)index\.html?$/i.test(n)) || hs[0] || "";
+  return { entry, base: entry.includes("/") ? entry.slice(0, entry.lastIndexOf("/") + 1) : "" };
+}
+function resolveKey(files, from, ref, base) {
+  if (!ref || /^(https?:|data:|blob:|\/\/|#|mailto:|javascript:|about:)/i.test(ref)) return null;
+  let q = ref.split("#")[0].split("?")[0]; try { q = decodeURIComponent(q); } catch { }
+  const abs = q.startsWith("/"), parts = (abs ? [] : from.split("/").slice(0, -1)).concat(q.split("/")), out = [];
+  for (const x of parts) { if (x === "..") out.pop(); else if (x && x !== ".") out.push(x); }
+  const k = out.join("/");
+  if (k in files) return k; if (abs && base && (base + k) in files) return base + k; return null;
+}
+async function smallIcon(u8, type) {
+  const url = URL.createObjectURL(new Blob([u8], { type }));
+  try {
+    const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const w = im.naturalWidth || 192, h = im.naturalHeight || 192, k = Math.max(192 / w, 192 / h), c = document.createElement("canvas"); c.width = c.height = 192;
+    c.getContext("2d").drawImage(im, (192 - w * k) / 2, (192 - h * k) / 2, w * k, h * k);
+    for (const q of [.85, .7, .5]) { const d = c.toDataURL("image/webp", q); if (d.length < 60000) return d; }
+  } catch { } finally { URL.revokeObjectURL(url); }
+  return "";
+}
+async function analyzeZip(file) {
+  if (file.size > ZIP_MAX) throw new Error("حجم الملف أكبر من 3 ميجابايت");
+  const bytes = new Uint8Array(await file.arrayBuffer()), files = await unzip(bytes), { entry, base } = findEntry(files);
+  if (!entry) throw new Error("لا يوجد ملف index.html داخل الـ ZIP");
+  const dom = new DOMParser().parseFromString(txtOf(files[entry]), "text/html");
+  let name = (dom.querySelector("title")?.textContent || "").trim(), desc = dom.querySelector('meta[name="description"]')?.content || "", icons = [];
+  let mk = resolveKey(files, entry, dom.querySelector('link[rel~="manifest"]')?.getAttribute("href"), base);
+  if (!mk) mk = Object.keys(files).find(n => n.startsWith(base) && /(^|\/)(manifest\.json|[^/]+\.webmanifest)$/i.test(n)) || "";
+  if (mk) { try { const m = JSON.parse(txtOf(files[mk])); name = m.name || m.short_name || name; desc = m.description || desc; (m.icons || []).forEach(ic => { const k = resolveKey(files, mk, ic.src, base); if (k) icons.push([parseInt(String(ic.sizes || "0").split(/[ x]/)[0]) || 0, k]); }); } catch { } }
+  icons.sort((a, b) => b[0] - a[0]);
+  dom.querySelectorAll('link[rel~="apple-touch-icon"],link[rel~="icon"]').forEach(l => { const k = resolveKey(files, entry, l.getAttribute("href"), base); if (k) icons.push([0, k]); });
+  let icon = ""; for (const [, k] of icons) { icon = await smallIcon(files[k], mimeOf(k)); if (icon) break; }
+  return { b64: b64enc(bytes), size: file.size, name, desc, icon, count: Object.keys(files).length, hasPwa: !!mk };
+}
+const SHIM = '(function(){var F=window.__AMG_F||{};function k(u){if(typeof u!=="string"||/^(https?:|data:|blob:|\\/\\/|about:|javascript:)/i.test(u))return null;var p=u.split("#")[0].split("?")[0];try{p=decodeURIComponent(p)}catch(e){}var o=[];p.split("/").forEach(function(x){if(x===".."){o.pop()}else if(x&&x!==".")o.push(x)});return o.join("/")}function m(u){var q=k(u);return q&&F[q]?F[q]:u}var of=window.fetch;if(of)window.fetch=function(u,o){var q=typeof u==="string"?u:(u&&u.url);var d=k(q);if(d&&F[d])return of.call(window,F[d]);return of.apply(window,arguments)};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(a,u){arguments[1]=m(u);return xo.apply(this,arguments)};[HTMLImageElement,HTMLMediaElement,HTMLSourceElement,HTMLScriptElement].forEach(function(C){var d=Object.getOwnPropertyDescriptor(C.prototype,"src");if(d&&d.set)Object.defineProperty(C.prototype,"src",{get:d.get,set:function(v){d.set.call(this,m(v))},configurable:true})});var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==="src"&&typeof v==="string")v=m(v);return sa.call(this,n,v)};var A=window.Audio;window.Audio=function(s){var a=new A();if(s)a.src=m(s);return a};window.Audio.prototype=A.prototype;try{window.localStorage.getItem("x")}catch(e){var mk=function(){var d={};return{getItem:function(x){return x in d?d[x]:null},setItem:function(x,v){d[x]=String(v)},removeItem:function(x){delete d[x]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}};try{Object.defineProperty(window,"localStorage",{value:mk(),configurable:true});Object.defineProperty(window,"sessionStorage",{value:mk(),configurable:true})}catch(e2){}}})();';
+function buildDoc(files) {
+  const { entry, base } = findEntry(files);
+  if (!entry) throw new Error("لا يوجد ملف index.html داخل الـ ZIP");
+  const durl = k => "data:" + mimeOf(k) + ";base64," + b64enc(files[k]), used = new Set([entry]), dom = new DOMParser().parseFromString(txtOf(files[entry]), "text/html");
+  const css = (t, from) => t.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (m, q, u) => { const k = resolveKey(files, from, u, base); if (k) return 'url("' + durl(k) + '")'; return m; });
+  dom.querySelectorAll('link[rel~="manifest"],link[rel~="icon"],link[rel~="apple-touch-icon"],link[rel~="serviceworker"]').forEach(l => l.remove());
+  dom.querySelectorAll('link[rel~="stylesheet"][href]').forEach(l => { const k = resolveKey(files, entry, l.getAttribute("href"), base); if (!k) return; used.add(k); const st = dom.createElement("style"); st.textContent = css(txtOf(files[k]), k); l.replaceWith(st); });
+  dom.querySelectorAll("style").forEach(st => { st.textContent = css(st.textContent, entry); });
+  const late = [];
+  dom.querySelectorAll("script[src]").forEach(sc => {
+    const k = resolveKey(files, entry, sc.getAttribute("src"), base); if (!k) return; used.add(k);
+    sc.removeAttribute("src"); sc.textContent = txtOf(files[k]).replace(/<\/script/gi, "<\\/script");
+    if (sc.hasAttribute("defer") && sc.type !== "module") { sc.removeAttribute("defer"); late.push(sc); }
+  });
+  late.forEach(sc => dom.body.appendChild(sc));
+  dom.querySelectorAll("[src],[poster]").forEach(el => ["src", "poster"].forEach(a => { const v = el.getAttribute(a); if (v == null) return; const k = resolveKey(files, entry, v, base); if (k) el.setAttribute(a, durl(k)); }));
+  const F = {}; Object.keys(files).forEach(k => { if (k.startsWith(base) && !used.has(k)) F[k.slice(base.length)] = durl(k); });
+  const shim = dom.createElement("script"); shim.textContent = "window.__AMG_F=" + JSON.stringify(F).replace(/</g, "\\u003c") + ";" + SHIM;
+  dom.head.insertBefore(shim, dom.head.firstChild);
+  return "<!DOCTYPE html>" + dom.documentElement.outerHTML;
+}
+const _bundleMem = {};
+async function getBundle(g) {
+  const key = "/__bundle/" + g.id + "/" + (g.bundle.v || 0);
+  if (_bundleMem[key]) return _bundleMem[key];
+  try { const c = await caches.open("amg-bundles"), r = await c.match(key); if (r) return _bundleMem[key] = b64dec(await r.text()); } catch { }
+  const sn = await getDocs(collection(db, "games", g.id, "chunks")), parts = sn.docs.map(d => d.data()).sort((a, b) => a.i - b.i);
+  if (parts.length < (g.bundle.n || 1)) throw new Error("ملف اللعبة غير مكتمل");
+  const b64 = parts.map(x => x.d).join("");
+  try { const c = await caches.open("amg-bundles"); (await c.keys()).forEach(r => { if (r.url.includes("/__bundle/" + g.id + "/")) c.delete(r); }); await c.put(key, new Response(b64)); } catch { }
+  return _bundleMem[key] = b64dec(b64);
+}
+async function loadBundleDoc(g) { return buildDoc(await unzip(await getBundle(g))); }
+async function putChunks(id, b64, oldN, prog) {
+  const n = Math.ceil(b64.length / CHUNK);
+  for (let i = 0; i < n; i++) { prog && prog(i + 1, n); await setDoc(doc(db, "games", id, "chunks", String(i)), { i, d: b64.slice(i * CHUNK, (i + 1) * CHUNK) }); }
+  for (let i = n; i < (oldN || 0); i++) { try { await deleteDoc(doc(db, "games", id, "chunks", String(i))); } catch { } }
+  return n;
+}
+
+/* ===== معرض صور اللعبة ===== */
+const _op5 = openProd;
+openProd = async function (id) {
+  await _op5(id); const g = all().find(x => x.id === id), h = $("#pGal"); if (!g || !h || !(g.shotsN > 0) || h.querySelector(".pshots")) return;
+  try { const sn = await getDocs(collection(db, "games", g.id, "shots")), l = sn.docs.map(d => d.data()).sort((a, b) => a.i - b.i).filter(x => safeImg(x.d)); if (l.length && !h.querySelector(".pshots")) h.insertAdjacentHTML("beforeend", `<div class="pshots ro">${l.map(x => `<img src="${esc(x.d)}" alt="" loading="lazy">`).join("")}</div>`); } catch { }
+};
+
+/* ===== رفع الصور من الجهاز: ضغط محلي وحفظ كنص، بلا خادم خارجي ===== */
+const _webpOK = (() => { try { return document.createElement("canvas").toDataURL("image/webp").startsWith("data:image/webp"); } catch { return false; } })();
+async function compressImg(file, o) {
+  if (!/^image\//.test(file.type)) throw new Error("اختر ملف صورة");
+  if (file.size > 15 * 1024 * 1024) throw new Error("الصورة كبيرة جدًا (الحد 15MB)");
+  let bmp; try { bmp = await createImageBitmap(file); } catch { throw new Error("تعذّرت قراءة الصورة"); }
+  const mime = _webpOK ? "image/webp" : "image/jpeg"; let scale = 1;
+  for (let t = 0; t < 6; t++) {
+    let cw, ch, sx = 0, sy = 0, sw = bmp.width, sh = bmp.height;
+    if (o.fit === "cover") { cw = Math.round(o.w * scale); ch = Math.round(o.h * scale); const k = Math.max(cw / bmp.width, ch / bmp.height); sw = cw / k; sh = ch / k; sx = (bmp.width - sw) / 2; sy = (bmp.height - sh) / 2; }
+    else { const k = Math.min(1, (o.w * scale) / Math.max(bmp.width, bmp.height)); cw = Math.max(1, Math.round(bmp.width * k)); ch = Math.max(1, Math.round(bmp.height * k)); }
+    const c = document.createElement("canvas"); c.width = cw; c.height = ch; const x = c.getContext("2d");
+    if (mime === "image/jpeg") { x.fillStyle = "#fff"; x.fillRect(0, 0, cw, ch); }
+    x.drawImage(bmp, sx, sy, sw, sh, 0, 0, cw, ch);
+    for (const q of [.82, .68, .52]) { const d = c.toDataURL(mime, q); if (d.length <= o.max) return d; }
+    scale *= .8;
+  }
+  throw new Error("تعذّر ضغط الصورة إلى الحجم المناسب");
+}
+const IMGBB_LS = "amg_imgbb_key";
+const getImgbbKey = () => { try { return (localStorage.getItem(IMGBB_LS) || "").trim(); } catch { return ""; } };
+async function smartImg(file, o) {
+  const key = getImgbbKey();
+  if (key && /^image\/(png|jpeg|webp|gif)$/.test(file.type) && file.size <= 12 * 1024 * 1024 && navigator.onLine !== false) {
+    try {
+      const fd = new FormData(); fd.append("image", file);
+      const r = await fetch("https://api.imgbb.com/1/upload?key=" + encodeURIComponent(key), { method: "POST", body: fd });
+      const j = await r.json().catch(() => ({})), u = j && j.data && j.data.url;
+      if (u && safeUrl(u)) return u;
+    } catch { }
+    toast("تعذّر الرفع إلى ImgBB، حُفظت الصورة مضغوطة بدلًا منه");
+  }
+  return compressImg(file, o);
+}
+async function uploadImg(f, kind) {
+  const o = kind === "avatar" ? { w: 160, h: 160, fit: "cover", max: 30000 } : kind === "banner" ? { w: 900, h: 300, fit: "cover", max: 70000 } : { w: 720, h: 405, fit: "cover", max: 70000 };
+  return smartImg(f, o);
 }
 function attachUpload(sel, kind) {
   const inp = $(sel); if (!inp || inp.dataset.up) return; inp.dataset.up = "1";
+  if (/^data:image\//.test(inp.value)) { inp.dataset.data = inp.value; inp.value = ""; inp.placeholder = "✓ صورة محفوظة"; }
   const w = document.createElement("div"); w.className = "upl";
-  w.innerHTML = '<button type="button" class="btn soft sm">رفع من جهازي</button><span>JPG · PNG · WebP · GIF حتى 4MB</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>';
+  w.innerHTML = '<button type="button" class="btn soft sm">اختيار صورة</button><span>تُضغط وتُحفظ كنص · معاينة فورية</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>';
   inp.after(w);
   const fr = document.createElement("div"); fr.className = "pvf" + (kind === "avatar" ? " round" : ""); fr.innerHTML = '<img alt=""><span class="tag"></span>'; w.after(fr);
   const im = fr.querySelector("img"), tag = fr.querySelector(".tag"); let cur = "", tm;
   const base = "pvf" + (kind === "avatar" ? " round" : "");
-  const srcOf = () => { const u = safeUrl(inp.value.trim()); if (u) return [u, ""]; if (kind === "game") { const p = safeUrl(($("#gPlay")?.value || "").trim()); if (p) return ["https://image.thum.io/get/width/600/crop/400/" + p, "لقطة تلقائية"]; } return ["", ""]; };
+  const srcOf = () => { const u = inp.dataset.data || safeUrl(inp.value.trim()); return [u || "", ""]; };
   const show = () => {
     const [u, label] = srcOf();
     if (!u) { fr.className = base; cur = ""; return; }
@@ -1130,26 +1379,24 @@ function attachUpload(sel, kind) {
     t.src = u;
   };
   const sched = () => { clearTimeout(tm); tm = setTimeout(show, 90); };
-  inp.addEventListener("input", sched); inp.addEventListener("paste", () => setTimeout(show, 0));
-  if (kind === "game") { const pl = $("#gPlay"); if (pl) { pl.addEventListener("input", sched); pl.addEventListener("change", show); } }
+  inp.addEventListener("input", () => { if (inp.value.trim()) delete inp.dataset.data; sched(); }); inp.addEventListener("paste", () => setTimeout(show, 0));
   show();
   const btn = w.querySelector("button"), file = w.querySelector("input");
   btn.onclick = () => file.click();
   file.onchange = async () => {
-    const f = file.files[0]; if (!f) return; btn.disabled = true; btn.textContent = "جارٍ الرفع...";
-    try { const u = await uploadImg(f); inp.value = u; inp.dispatchEvent(new Event("input")); toast("تم الرفع وإنشاء الرابط"); }
-    catch (e) { toast(e.message || "فشل الرفع"); }
-    btn.disabled = false; btn.textContent = "رفع من جهازي"; file.value = "";
+    const f = file.files[0]; if (!f) return; btn.disabled = true; btn.textContent = "جارٍ المعالجة...";
+    try { const u = await uploadImg(f, kind); inp.dataset.data = u; inp.value = ""; inp.placeholder = "✓ صورة محفوظة"; sched(); show(); toast("تمت المعالجة وظهرت المعاينة"); }
+    catch (e) { toast(e.message || "فشل"); }
+    btn.disabled = false; btn.textContent = "اختيار صورة"; file.value = "";
   };
 }
-const _gf = gameForm; gameForm = function (g) { _gf(g); attachUpload("#gImg", "game"); };
 const _dpf = devPageForm; devPageForm = function () { _dpf(); attachUpload("#dBan", "banner"); attachUpload("#dAv", "avatar"); };
 
 /* ===== هدوء الواجهة: لا إعادة رسم إلا عند تغيّر البيانات فعلًا ===== */
 let _lastSig = "";
 const _ra = renderAll;
 renderAll = function () {
-  const sig = JSON.stringify([games.map(g => [g.id, g.name, g.status, g.downloads, g.featured, g.price, g.imageUrl, g.desc]), ratings, Object.keys(library), Object.keys(devs).map(k => [k, devs[k].verified, devs[k].name]), storeCfg.announcement || "", user?.uid || "", profile?.role || "", profile?.name || "", prefs, ads.map(a => [a.id, a.title, a.imageUrl, a.gameId])]);
+  const sig = JSON.stringify([games.map(g => [g.id, g.name, g.status, g.downloads, g.featured, g.price, g.imageUrl, g.desc, (g.cover || "").length, (g.icon || "").length]), ratings, Object.keys(library), Object.keys(devs).map(k => [k, devs[k].verified, devs[k].name]), storeCfg.announcement || "", user?.uid || "", profile?.role || "", profile?.name || "", prefs, ads.map(a => [a.id, a.title, a.imageUrl, a.gameId])]);
   if (sig === _lastSig) return; _lastSig = sig; _ra();
 };
 const _lg2 = loadGames;
@@ -1226,7 +1473,7 @@ const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platfo
 async function makeIcon(g, size) {
   const c = document.createElement("canvas"); c.width = c.height = size; const x = c.getContext("2d"), cg = CAT_GRAD[g.category] || CAT_GRAD.other, gr = x.createLinearGradient(0, 0, size, size);
   gr.addColorStop(0, cg[0]); gr.addColorStop(1, cg[1]); x.fillStyle = gr; x.fillRect(0, 0, size, size);
-  let ok = false; const u = g.builtin ? g.imageUrl : safeUrl(g.imageUrl);
+  let ok = false; const u = safeImg(g.icon) || safeUrl(g.imageUrl) || safeImg(g.cover);
   if (u) { try { const im = await new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = rej; setTimeout(rej, 4000); i.src = u; }); const k = Math.max(size / im.width, size / im.height); x.drawImage(im, (size - im.width * k) / 2, (size - im.height * k) / 2, im.width * k, im.height * k); ok = true; } catch { } }
   if (!ok) { x.fillStyle = "#fff"; x.font = `700 ${size * .5}px Amiri, Cairo, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText([...g.name][0] || "؟", size / 2, size * .54); }
   try { return c.toDataURL("image/png"); } catch { return null; }
@@ -1239,7 +1486,7 @@ async function startInstall(g) {
 const _op = openProd;
 openProd = async function (id) {
   await _op(id); const g = all().find(x => x.id === id); if (!g || $("#pInst")) return;
-  if (!g.builtin && !safeUrl(g.playUrl)) return;
+  if (!g.builtin && !g.bundle && !safeUrl(g.playUrl)) return;
   const pr = $(".prod"); if (!pr) return;
   pr.insertAdjacentHTML("afterend", `<div class="pad"><button class="btn soft" id="pInst"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>تثبيت كتطبيق على جهازي</button></div>`);
   $("#pInst").onclick = () => startInstall(g);
@@ -1264,9 +1511,13 @@ function mountPlayer(g) {
   p.innerHTML = `<div class="pbar"><button class="ib" id="pbBack" aria-label="المتجر">‹</button><b>${esc(g.name)}</b><button class="ib" id="pbExt" aria-label="فتح في نافذة">↗</button>${installed ? "" : '<button class="get" id="pbInst">تثبيت</button>'}</div>
   <div class="pwrap"><div class="pload" id="pLoad"><div>${icon(g, 96)}<div class="spin"></div><b>${esc(g.name)}</b><small>جارٍ التحميل...<br>إن لم تظهر اللعبة فقد يمنع موقعها العرض داخل المتجر، اضغط ↗ لفتحها.</small></div></div><iframe id="pFrame" allow="fullscreen; gamepad; autoplay; accelerometer; gyroscope; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-fullscreen allow-orientation-lock allow-modals" referrerpolicy="no-referrer"></iframe></div>`;
   p.querySelector("#pbBack").onclick = () => { location.href = location.pathname; };
-  p.querySelector("#pbExt").onclick = () => window.open(src, "_blank", "noopener");
-  const fr = p.querySelector("#pFrame"); fr.onload = () => p.querySelector("#pLoad").classList.add("off"); fr.src = src;
-  setTimeout(() => p.querySelector("#pLoad")?.classList.add("off"), 2200);
+  p.querySelector("#pbExt").onclick = () => g.bundle ? (p.querySelector("#pFrame").requestFullscreen?.() || 0) : window.open(src, "_blank", "noopener");
+  const fr = p.querySelector("#pFrame"); fr.onload = () => p.querySelector("#pLoad").classList.add("off");
+  if (g.bundle) {
+    const nf = document.createElement("iframe"); nf.id = "pFrame"; nf.setAttribute("allow", fr.getAttribute("allow") || ""); nf.setAttribute("referrerpolicy", "no-referrer");
+    nf.setAttribute("sandbox", "allow-scripts allow-forms allow-pointer-lock allow-fullscreen allow-orientation-lock allow-modals allow-popups"); nf.onload = fr.onload; fr.replaceWith(nf);
+    loadBundleDoc(g).then(h => { nf.srcdoc = h; setTimeout(() => p.querySelector("#pLoad")?.classList.add("off"), 1500); }).catch(er => { const sm = p.querySelector("#pLoad small"); if (sm) sm.textContent = er.message || "تعذّر تحميل اللعبة"; p.querySelector("#pLoad .spin")?.remove(); });
+  } else { fr.src = src; setTimeout(() => p.querySelector("#pLoad")?.classList.add("off"), 2200); }
   const ib = p.querySelector("#pbInst"); if (ib) ib.onclick = () => doInstall(g);
   if (!installed && new URLSearchParams(location.search).get("install")) {
     const c = document.createElement("div"); c.className = "pinst"; c.id = "pinInst";
@@ -1275,7 +1526,7 @@ function mountPlayer(g) {
   }
 }
 if (PLAY) { $("#splash")?.remove(); document.body.classList.add("settled"); openPlayer(PLAY, false); }
-const _lg3 = loadGames; loadGames = async function () { await _lg3(); if (PLAY) openPlayer(PLAY, true); };
+const _lg3 = loadGames; loadGames = async function () { await _lg3(); if (PLAY) { if (!all().find(x => x.id === PLAY) && db) { try { const d = await getDoc(doc(db, "games", PLAY)); if (d.exists()) games.push({ id: d.id, ...d.data() }); } catch { } } openPlayer(PLAY, true); } };
 
 
 /* ===== لوحة المالك والإشعارات والصيانة والإيقاف ===== */
@@ -1467,7 +1718,7 @@ renderToday = function () {
   const mk = (id, anchor, pos) => { let el = $("#" + id); if (!el) { el = document.createElement("div"); el.id = id; anchor[pos](el); } return el; };
   const a1 = $("#stats") || $("#dots") || $("#feat");
   const adBox = mk("adBox", a1, "after"), shown = prefs.noAds ? [] : ads.filter(a => !prefs.hideAds.includes(a.id));
-  adBox.innerHTML = shown.length ? `<div class="adrow">${shown.map(a => `<div class="adc" data-ad="${esc(a.id)}">${safeUrl(a.imageUrl) ? `<img src="${esc(safeUrl(a.imageUrl))}" alt="" onerror="this.remove()">` : ""}<span class="tg">إعلان</span><div class="tx"><b>${esc(a.title)}</b><span>${esc(a.subtitle || "")}</span></div></div>`).join("")}</div>` : "";
+  adBox.innerHTML = shown.length ? `<div class="adrow">${shown.map(a => `<div class="adc" data-ad="${esc(a.id)}">${safeImg(a.imageUrl) ? `<img src="${esc(safeImg(a.imageUrl))}" alt="" onerror="this.remove()">` : ""}<span class="tg">إعلان</span><div class="tx"><b>${esc(a.title)}</b><span>${esc(a.subtitle || "")}</span></div></div>`).join("")}</div>` : "";
   adBox.querySelectorAll("[data-ad]").forEach(el => el.onclick = () => { const a = ads.find(x => x.id === el.dataset.ad); if (!a) return; if (a.gameId && all().find(g => g.id === a.gameId)) openProd(a.gameId); else if (safeUrl(a.link)) window.open(safeUrl(a.link), "_blank", "noopener"); });
   const top = $("#topRows"); if (!top) return;
   const anchor = $("#foot") || top;
@@ -1516,7 +1767,7 @@ function openBloom(el, px, py) {
     const g = all().find(x => x.id === el.dataset.g) || window.__adm?.[el.dataset.g]; if (!g) return; title = g.name; const cn = CATS[g.category] || "هذا النوع";
     items = [["view", "عرض", () => openProd(g.id)],
       ["save", library[g.id] ? "في مكتبتي" : "حفظ", async () => { if (library[g.id]) return toast("اللعبة في مكتبتك"); if (g.price > 0) return openProd(g.id); await addLib(g); toast("أُضيفت إلى مكتبتك"); }],
-      ["share", "مشاركة", async () => { const u = safeUrl(g.playUrl) || location.href; try { navigator.share ? await navigator.share({ title: g.name, url: u }) : (await navigator.clipboard.writeText(u), toast("نُسخ الرابط")); } catch { } }],
+      ["share", "مشاركة", async () => { const u = g.bundle || safeUrl(g.playUrl) ? gameLink(g) : location.href; try { navigator.share ? await navigator.share({ title: g.name, url: u }) : (await navigator.clipboard.writeText(u), toast("نُسخ الرابط")); } catch { } }],
       ["less", "أقل من هذا", () => { prefs.less[g.category] = (prefs.less[g.category] || 0) + 1; savePrefs(); toast("سنعرض لك أقل من «" + cn + "»"); renderAll(); }],
       ["mute", "تجاهل النوع", () => { if (!prefs.mute.includes(g.category)) prefs.mute.push(g.category); savePrefs(); toast("لن تظهر ألعاب «" + cn + "»"); renderAll(); }, 1],
       ["hide", "إخفاء", () => { prefs.hide.push(g.id); savePrefs(); toast("أُخفيت اللعبة"); renderAll(); }, 1]];
@@ -1583,12 +1834,12 @@ loadOwner = async function () {
   const box = $("#oList"); box.innerHTML = '<div class="pad"><div class="skel"></div></div>';
   try {
     const l = (await getDocs(collection(db, "ads"))).docs.map(d => ({ id: d.id, ...d.data() })), gl = (await getDocs(query(collection(db, "games"), where("status", "==", "approved")))).docs.map(d => ({ id: d.id, ...d.data() }));
-    box.innerHTML = `<div class="card" style="margin-top:6px"><b>إعلان جديد</b><div style="height:10px"></div><input class="f" id="adT" maxlength="60" placeholder="عنوان الإعلان"><input class="f" id="adS" maxlength="90" placeholder="سطر توضيحي"><input class="f" id="adI" dir="ltr" placeholder="رابط صورة الإعلان (مباشر)"><select class="f" id="adG"><option value="">يفتح رابطًا خارجيًا</option>${[{ id: "rainy-castle", name: BUILTIN.name }, ...gl].map(g => `<option value="${esc(g.id)}">يفتح لعبة: ${esc(g.name)}</option>`).join("")}</select><input class="f" id="adL" dir="ltr" placeholder="الرابط (إن لم تختر لعبة)"><button class="btn" id="adGo">نشر الإعلان</button></div>
+    box.innerHTML = `<div class="card" style="margin-top:6px"><b>إعلان جديد</b><div style="height:10px"></div><input class="f" id="adT" maxlength="60" placeholder="عنوان الإعلان"><input class="f" id="adS" maxlength="90" placeholder="سطر توضيحي"><input class="f" id="adI" dir="ltr" placeholder="رابط صورة الإعلان (مباشر)"><select class="f" id="adG"><option value="">يفتح رابطًا خارجيًا</option>${gl.map(g => `<option value="${esc(g.id)}">يفتح لعبة: ${esc(g.name)}</option>`).join("")}</select><input class="f" id="adL" dir="ltr" placeholder="الرابط (إن لم تختر لعبة)"><button class="btn" id="adGo">نشر الإعلان</button></div>
     <div class="sh"><h2>الإعلانات الحالية</h2></div>${l.length ? l.map(a => `<div class="card"><b>${esc(a.title)}</b> <span class="badge ${a.active === false ? "pending" : "approved"}">${a.active === false ? "متوقف" : "يعمل"}</span><p>${esc(a.subtitle || "")}</p><div class="acts-row"><button class="btn soft sm" data-at="${esc(a.id)}" data-on="${a.active === false ? 1 : 0}">${a.active === false ? "تشغيل" : "إيقاف"}</button><button class="btn red sm" data-ad2="${esc(a.id)}">حذف</button></div></div>`).join("") : '<div class="empty">لا توجد إعلانات.</div>'}`;
     attachUpload("#adI", "banner");
     $("#adGo").onclick = async () => {
       const t = $("#adT").value.trim(); if (!t) return toast("اكتب عنوان الإعلان"); const gid = $("#adG").value, link = safeUrl($("#adL").value.trim()); if (!gid && !link) return toast("اختر لعبة أو ضع رابطًا");
-      try { await addDoc(collection(db, "ads"), { title: t, subtitle: $("#adS").value.trim(), imageUrl: safeUrl($("#adI").value.trim()), gameId: gid, link, active: true, createdAt: serverTimestamp(), by: profile.name }); await logAct("نشر إعلان", t); toast("نُشر الإعلان"); await loadExtras(); renderAll(); loadOwner(); } catch (e) { toast(errMsg(e)); }
+      try { await addDoc(collection(db, "ads"), { title: t, subtitle: $("#adS").value.trim(), imageUrl: imgVal("#adI"), gameId: gid, link, active: true, createdAt: serverTimestamp(), by: profile.name }); await logAct("نشر إعلان", t); toast("نُشر الإعلان"); await loadExtras(); renderAll(); loadOwner(); } catch (e) { toast(errMsg(e)); }
     };
     $$("[data-at]").forEach(b => b.onclick = async () => { await updateDoc(doc(db, "ads", b.dataset.at), { active: b.dataset.on === "1" }); await loadExtras(); renderAll(); loadOwner(); });
     $$("[data-ad2]").forEach(b => b.onclick = async () => { if (confirm("حذف الإعلان؟")) { await deleteDoc(doc(db, "ads", b.dataset.ad2)); await logAct("حذف إعلان"); await loadExtras(); renderAll(); loadOwner(); } });
