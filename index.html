@@ -7,27 +7,7 @@
 <meta name="description" content="متجر ألعاب أمقزرنت — اكتشف، حمّل، قيّم، وانشر لعبتك">
 <meta name="theme-color" content="#f3eadb">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script>
-(function () {
-  var fallback = function () { document.write('<link rel="manifest" href="manifest.json">'); };
-  try {
-    var id = new URLSearchParams(location.search).get("play");
-    if (!id) return fallback();
-    var name = "لعبة", dir = location.origin + location.pathname.replace(/[^\/]*$/, "");
-    {
-      var k = "amg_cache";
-      var c = JSON.parse(localStorage.getItem(k) || "{}");
-      (c.games || []).forEach(function (g) { if (g.id === id) name = g.name; });
-    }
-    var i192 = localStorage.getItem("amg_icon192_" + id), i512 = localStorage.getItem("amg_icon512_" + id);
-    var icons = (i192 && i512) ? [{ src: i192, sizes: "192x192", type: "image/png", purpose: "any" }, { src: i512, sizes: "512x512", type: "image/png", purpose: "any" }]
-      : [{ src: dir + "store-icon-192.png", sizes: "192x192", type: "image/png" }, { src: dir + "store-icon-512.png", sizes: "512x512", type: "image/png" }];
-    var m = { name: name, short_name: name.slice(0, 14), id: location.origin + location.pathname + "?play=" + encodeURIComponent(id), start_url: location.origin + location.pathname + "?play=" + encodeURIComponent(id), scope: dir, display: "standalone", orientation: "any", lang: "ar", dir: "rtl", background_color: "#14100b", theme_color: "#14100b", icons: icons };
-    var u = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: "application/manifest+json" }));
-    document.write('<link rel="manifest" href="' + u + '">');
-  } catch (e) { fallback(); }
-})();
-</script>
+<script>if(!new URLSearchParams(location.search).get("play"))document.write('<link rel="manifest" href="manifest.json">');</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="store-icon-192.png">
 <link rel="apple-touch-icon" href="store-apple-touch-icon.png">
@@ -462,6 +442,18 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 #gUrlBox,#gZipBox{padding:4px 20px}.ptog{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:2px 2px 10px;color:var(--sub)}
 .plink{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px}.plink img{width:84px;height:56px;border-radius:12px;object-fit:cover;background:var(--fill);flex:none}.plink div{flex:1;min-width:0}.plink b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plink small{color:var(--sub);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.plink .btn{width:auto;padding:0 14px;flex:none}
 .pdet{margin:6px 20px}.pdet summary{cursor:pointer;color:var(--accent);font-weight:700;padding:8px 0}.pbar2{position:sticky;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);margin-top:10px}.pub .err{margin:10px 20px}
+
+.as-bg{position:absolute;inset:0;z-index:9500;background:rgba(12,7,2,.58);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;transition:opacity .35s;display:flex;align-items:flex-end;justify-content:center}.as-bg.on{opacity:1}
+.as-box{width:100%;max-width:560px;padding:14px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;transform:translateY(70px);opacity:0;transition:transform .55s var(--ease),opacity .35s;max-height:90dvh;overflow-y:auto;scrollbar-width:none}.as-box::-webkit-scrollbar{display:none}.as-bg.on .as-box{transform:none;opacity:1}
+.as-title{color:#f3e9d6;text-align:center;font-weight:800;font-size:14.5px;opacity:.9;padding:4px 8px 2px}
+.as-pill{display:flex;align-items:center;gap:12px;width:100%;padding:17px 20px;border-radius:999px;background:rgba(38,27,14,.97);border:1px solid rgba(212,169,79,.42);color:#f7ecd6;font-size:18px;font-weight:800;text-align:right;transition:transform .2s,background .2s,border-color .2s;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.as-pill:active{transform:scale(.97)}.as-pill .ai{flex:none;width:26px;height:26px;color:#e3b24e;display:flex;align-items:center;justify-content:center}.as-pill .ai .ic{width:24px;height:24px}.as-pill .al{flex:1}.as-pill small{color:#cfb37a;font-weight:700;font-size:13.5px}
+.as-pill.sel{background:linear-gradient(135deg,#3b2a12,#2a1d0c);border-color:#e3b24e}.as-pill .ck{color:#e3b24e;font-size:18px}.as-pill.danger{color:#ff9a88}.as-pill.cancel{background:rgba(30,21,10,.97)}
+.as-pill.primary{background:linear-gradient(135deg,#d9ae57,#b98a35);color:#2b1c06;border-color:transparent;justify-content:center}.as-pill.primary .al{text-align:center}
+.as-inp{display:block;width:100%;font:inherit;font-size:17px;color:#f7ecd6;background:rgba(38,27,14,.97);border:1px solid rgba(212,169,79,.5);border-radius:24px;padding:16px 18px;outline:none}textarea.as-inp{min-height:120px;resize:none;line-height:1.8}.as-hint{color:#cfb37a;font-size:12.5px;line-height:1.7;padding:0 10px}
+.prows{margin:0 20px}.prow{display:flex;align-items:center;gap:10px;width:100%;padding:15px 16px;text-align:right;border-bottom:1px solid var(--line);transition:background .2s}.prow:last-child{border-bottom:0}.prow:active{background:var(--fill)}.prow .t{flex:1;font-weight:800;font-size:15.5px}.prow .v{color:var(--accent);font-weight:800;font-size:14.5px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prow .v.mut{color:var(--sub);font-weight:600}.prow i{font-style:normal;color:var(--sub);font-size:22px;line-height:1}
+.psec h3 small{font-size:12px;color:var(--sub);font-family:var(--sans);font-weight:600}.pfi{width:84px;height:56px;border-radius:12px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}#pSrcCard{padding:10px 20px 0}
+.irow{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:14.5px}.irow:last-child{border-bottom:0}.irow span{color:var(--sub)}.irow b{font-weight:800;text-align:left}
 </style>
 </head>
 <body>
@@ -771,7 +763,7 @@ $("#q").oninput = renderSearch;
 function renderAll() { renderToday(); renderGamesTab(); renderLib(); if ($("#p-search").classList.contains("on")) renderSearch(); }
 
 /* ---------- المكتبة والتشغيل ---------- */
-function play(g) { if (g.price > 0 && !library[g.id] && !g.builtin) return checkout(g); const u = g.bundle ? gameLink(g) : (g.builtin ? g.playUrl : safeUrl(g.playUrl)); if (!u) return toast("رابط غير صالح"); window.open(u, "_blank", "noopener"); }
+function play(g) { if (g.price > 0 && !library[g.id] && !g.builtin) return checkout(g); openGameMenu(g); }
 async function addLib(g) {
   library[g.id] = true;
   if (user) { try { await setDoc(doc(db, "users", user.uid, "library", g.id), { at: serverTimestamp(), name: g.name }); } catch (e) { console.warn(e); } }
@@ -800,7 +792,7 @@ async function openProd(id) {
   <div class="sh"><h2>المراجعات</h2></div><div id="rList"><div class="pad"><div class="skel"></div></div></div>`;
   openOv("ovProd"); b.scrollTop = 0; $$("#prodBody [data-dev]").forEach(x => x.onclick = () => openDevPage(x.dataset.dev));
   $("#pGet").onclick = async () => { if (library[g.id]) return play(g); if (g.price > 0) return checkout(g); await addLib(g); $("#pGet").textContent = "فتح"; toast("تمت الإضافة إلى مكتبتك"); };
-  $("#pShare").onclick = async () => { const u = g.bundle || safeUrl(g.playUrl) ? gameLink(g) : location.href; try { navigator.share ? await navigator.share({ title: g.name, url: u }) : (await navigator.clipboard.writeText(u), toast("نُسخ الرابط")); } catch { } };
+  $("#pShare").onclick = () => shareGame(g);
   const f = $("#pFile"); if (f) f.onclick = () => addLib(g);
   loadReviews(g);
 }
@@ -841,49 +833,116 @@ async function openDev() {
   } catch (e) { box.innerHTML = `<div class="empty">${esc(errMsg(e))}</div>`; }
 }
 function gameForm(g) {
-  const st = { cover: g?.cover || "", icon: g?.icon || "", shots: [], age: g?.age || "3", cat: g?.category || "action", beta: !!g?.isBeta, mode: g?.bundle ? "zip" : "url", zip: null, free: !(g?.price > 0), dirty: false, shotsReady: !(g?.shotsN > 0) };
+  const I0 = g?.info || {};
+  const st = { cover: g?.cover || "", icon: g?.icon || "", shots: [], age: g?.age || "3", cat: g?.category || "action", beta: !!g?.isBeta, free: !(g?.price > 0), price: g?.price > 0 ? g.price : 0, bn: g?.betaNotes || "", dl: g?.downloadUrl || "", info: { ...I0 }, play: g?.playUrl || "", mode: g?.bundle ? "files" : "url", zip: null, auto: true, dirty: false, shotsReady: !(g?.shotsN > 0) };
   const AGES = [["3", "للجميع"], ["7", "+7"], ["12", "+12"], ["16", "+16"], ["18", "+18"]];
+  const LBL = { cat: "التصنيف", age: "الفئة العمرية", type: "نوع النشر", price: "السعر", bn: "ملاحظات النسخة التجريبية", lang: "اللغة", plat: "الأجهزة", pm: "نمط اللعب", iap: "شراء داخل اللعبة", ads: "الإعلانات", ver: "الإصدار", news: "ما الجديد", site: "رابط الدعم أو الموقع", dl: "رابط ملف تحميل", key: "مفتاح ImgBB", src: "مصدر اللعبة", pa: "معاينة الرابط تلقائيًا" };
+  const CHOICES = { lang: ["العربية", "الإنجليزية", "العربية والإنجليزية", "بدون نص"], plat: ["جوال", "كمبيوتر", "جوال وكمبيوتر"], pm: ["فردي", "أونلاين متعدد", "لاعبان على جهاز واحد"], iap: ["لا يوجد", "يوجد"], ads: ["بدون إعلانات", "تحتوي على إعلانات"] };
+  const INFOKEY = { lang: "lang", plat: "plat", pm: "play", iap: "iap", ads: "ads", ver: "ver", news: "news", site: "site" };
+  const host = u => { try { return new URL(u).hostname; } catch { return ""; } };
   panel(g ? "تعديل اللعبة" : "نشر لعبتك", `<div class="pub">
-    <details class="pdet" id="pKeyBox"><summary>رابط تلقائي بجودة كاملة (اختياري — ImgBB)</summary><input class="f" id="gImgbb" dir="ltr" placeholder="ألصق مفتاح ImgBB API المجاني" value="${esc(getImgbbKey())}"><button type="button" class="btn soft sm" id="gImgbbSave" style="margin-bottom:8px">حفظ المفتاح</button><p class="hint">بدون مفتاح تُضغط الصور وتُحفظ كنص داخل المتجر. مع مفتاح تُرفع بجودتها الأصلية ويُحفظ الرابط فقط. المفتاح يبقى على جهازك ولا يُرسل لأمقزرنت.</p></details>
     <div class="pcov" id="pCov"><img id="pCovImg" alt=""><div class="ph"><b>＋ غلاف اللعبة</b><small>اختياري · صورة عريضة تظهر أعلى صفحة لعبتك</small></div><button type="button" class="pcx" id="pCovX" aria-label="إزالة الغلاف">✕</button></div>
     <div class="phead">
       <button type="button" class="pic" id="pIc" aria-label="أيقونة اللعبة"><img id="pIcImg" alt=""><span>＋</span></button>
       <div class="pmeta"><input class="pname" id="gName" maxlength="60" placeholder="اسم اللعبة" value="${esc(g?.name || "")}"><small>${esc(profile?.name || "مطوّر")} · اضغط المربع لأيقونة اللعبة</small><span class="pget" id="pGetP">تحميل</span></div>
     </div>
     <div class="err" id="gErr"></div>
-    <div class="psec"><h3>التصنيف</h3><div class="chips pchips" id="pCats"></div></div>
-    <div class="psec"><h3>الفئة العمرية</h3><div class="chips pchips" id="pAges"></div></div>
-    <div class="psec"><h3>نوع النشر والسعر</h3><div class="chips pchips" id="pType"></div>
-      <div style="padding:6px 20px 0"><textarea class="f hidden" id="gBN" maxlength="400" placeholder="ما الجديد في النسخة التجريبية وما المشاكل المعروفة؟">${esc(g?.betaNotes || "")}</textarea><input class="f hidden" id="gPrice" type="number" min="1" max="999" step="0.5" inputmode="decimal" placeholder="السعر بالريال" value="${g?.price > 0 ? esc(g.price) : ""}"></div></div>
-    <div class="psec"><h3>صور اللعبة</h3><div class="pshots" id="pShotsRow"></div><p class="hint" style="padding:0 20px">حتى 6 صور تظهر في صفحة اللعبة. تُضغط تلقائيًا وتُحفظ كنص.</p></div>
+    <div class="psec"><h3>الأساسيات</h3><div class="group prows" id="pRows1"></div></div>
+    <div class="psec"><h3>تفاصيل إضافية <small>كلها اختيارية</small></h3><div class="group prows" id="pRows2"></div></div>
+    <div class="psec"><h3>صور اللعبة</h3><div class="pshots" id="pShotsRow"></div><p class="hint" style="padding:0 20px">حتى 6 صور تظهر في صفحة اللعبة.</p></div>
     <div class="psec"><h3>عن اللعبة</h3><textarea class="pdesc" id="gDesc" maxlength="800" placeholder="اكتب وصفًا يجذب اللاعبين...">${esc(g?.desc || "")}</textarea></div>
-    <div class="psec"><h3>ملف اللعبة</h3>
-      <div class="psrc" id="pSrc"><button type="button" data-m="url"><b>🔗 رابط</b><small>لعبة مرفوعة على https</small></button><button type="button" data-m="zip"><b>📦 ملف ZIP</b><small>نرفعها ونشغّلها لك</small></button></div>
-      <div id="gUrlBox"><input class="f" id="gPlay" dir="ltr" placeholder="https://my-game.netlify.app" value="${esc(g?.playUrl || "")}">
-        <label class="ptog"><input type="checkbox" id="pAuto" checked><span>معاينة الرابط تلقائيًا (الاسم والصورة والوصف)</span></label>
-        <div class="plink hidden" id="pLink"><img alt=""><div><b></b><small></small></div><button type="button" class="btn soft sm" id="pUseCov">غلاف</button></div></div>
-      <div id="gZipBox" class="hidden"><button type="button" class="btn soft" id="gZipBtn">اختيار ملف ZIP</button><input type="file" id="gZipIn" accept=".zip,application/zip,application/x-zip-compressed" hidden>
-        <p class="hint" id="gZipMsg">${g?.bundle ? "الملف الحالي محفوظ (" + Math.round((g.bundle.size || 0) / 1024) + "KB). اختر ملفًا جديدًا لاستبداله." : "ZIP فيه index.html وملفاتها حتى 3MB. تُؤخذ الأيقونة والاسم من ملف PWA تلقائيًا، وتُفتح بلعبتك برابط خاص داخل أمقزرنت."}</p></div>
-      <details class="pdet"><summary>رابط ملف تحميل (اختياري)</summary><input class="f" id="gDl" dir="ltr" placeholder="https://... ZIP / APK" value="${esc(g?.downloadUrl || "")}"></details>
-    </div>
+    <div class="psec"><h3>ملف اللعبة</h3><div class="group prows" id="pRows3"></div><div id="pSrcCard"></div></div>
     <p class="hint" style="padding:0 20px">تُراجع اللعبة من فريق الدعم قبل ظهورها في المتجر.</p>
     <div class="pbar2"><button class="btn" id="gSave">${g ? "حفظ وإعادة للمراجعة" : "انشر لعبتك"}</button></div>
   </div>`);
   const pick = multi => new Promise(res => { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.multiple = !!multi; i.onchange = () => res([...i.files]); i.click(); });
+  const pickAny = () => new Promise(res => { const i = document.createElement("input"); i.type = "file"; i.multiple = true; i.onchange = () => res([...i.files]); i.click(); });
   const err = t => { const e = $("#gErr"); e.textContent = t; e.classList.toggle("on", !!t); if (t) e.scrollIntoView({ block: "center", behavior: "smooth" }); };
-  const chip = (k, v, on) => `<button type="button" class="chip ${on ? "on" : ""}" data-k="${k}">${v}</button>`;
+  const val = k => {
+    switch (k) {
+      case "cat": return CATS[st.cat]; case "age": return (AGES.find(a => a[0] === st.age) || [])[1];
+      case "type": return st.beta ? "تجريبية (Beta)" : "نسخة كاملة"; case "price": return st.free ? "مجانية" : st.price + " ر.س";
+      case "bn": return st.bn ? "مضافة" : ""; case "dl": return st.dl ? host(st.dl) : ""; case "key": return getImgbbKey() ? "مفعّل" : "";
+      case "src": return st.mode === "url" ? (st.play ? host(st.play) : "") : (st.zip ? "ملفات جاهزة" : (g?.bundle ? "ملفات محفوظة" : ""));
+      case "pa": return st.auto ? "تعمل" : "متوقفة"; default: return st.info[INFOKEY[k]] || "";
+    }
+  };
+  const rowHtml = k => { const v = val(k); return `<button type="button" class="prow" data-r="${k}"><span class="t">${LBL[k]}</span><span class="v ${v ? "" : "mut"}">${v ? esc(v) : "اختياري"}</span><i>‹</i></button>`; };
+  const renderRows = () => {
+    $("#pRows1").innerHTML = ["cat", "age", "type", ...(st.beta ? ["bn"] : []), "price"].map(rowHtml).join("");
+    $("#pRows2").innerHTML = ["lang", "plat", "pm", "iap", "ads", "ver", "news", "site", "dl", "key"].map(rowHtml).join("");
+    $("#pRows3").innerHTML = ["src", ...(st.mode === "url" ? ["pa"] : [])].map(rowHtml).join("");
+    $("#pGetP").textContent = st.free ? "تحميل" : (st.price ? st.price + " ر.س" : "مدفوعة");
+    $$(".prow").forEach(b => b.onclick = () => editRow(b.dataset.r));
+  };
+  const choose = async (key, title) => {
+    const cur = st.info[INFOKEY[key]] || "";
+    const r = await actionSheet({ title, items: [...CHOICES[key].map(x => ({ id: x, label: x, sel: x === cur })), ...(cur ? [{ id: "", label: "إزالة الاختيار", danger: true }] : [])] });
+    if (r) { st.info[INFOKEY[key]] = r.id; renderRows(); }
+  };
+  const editText = async (key, title, o) => { const v = await promptSheet({ title, value: st.info[INFOKEY[key]] || "", ...o }); if (v != null) { st.info[INFOKEY[key]] = v.trim(); renderRows(); } };
+  const editRow = async k => {
+    if (k === "cat") { const r = await actionSheet({ title: "تصنيف اللعبة", items: Object.entries(CATS).map(([id, label]) => ({ id, label, sel: st.cat === id })) }); if (r) { st.cat = r.id; renderRows(); } }
+    else if (k === "age") { const r = await actionSheet({ title: "الفئة العمرية", items: AGES.map(([id, label]) => ({ id, label, sel: st.age === id })) }); if (r) { st.age = r.id; renderRows(); } }
+    else if (k === "type") { const r = await actionSheet({ title: "نوع النشر", items: [{ id: "full", label: "نسخة كاملة", sel: !st.beta }, { id: "beta", label: "تجريبية (Beta)", sub: "للاختبار", sel: st.beta }] }); if (r) { st.beta = r.id === "beta"; renderRows(); } }
+    else if (k === "bn") { const v = await promptSheet({ title: "ما الجديد وما المشاكل المعروفة؟", value: st.bn, multiline: true }); if (v != null) { st.bn = v.trim(); renderRows(); } }
+    else if (k === "price") {
+      const r = await actionSheet({ title: "السعر", items: [{ id: "free", label: "مجانية", sel: st.free }, { id: "paid", label: "مدفوعة", sub: st.free ? "" : st.price + " ر.س", sel: !st.free }] });
+      if (!r) return; if (r.id === "free") { st.free = true; renderRows(); return; }
+      const v = await promptSheet({ title: "السعر بالريال", value: st.price || "", type: "number", placeholder: "مثال: 9.5" });
+      if (v != null) { const n = Math.max(0, Math.min(999, +v || 0)); if (n > 0) { st.free = false; st.price = n; } renderRows(); }
+    }
+    else if (k === "lang") choose("lang", "لغة اللعبة");
+    else if (k === "plat") choose("plat", "الأجهزة المدعومة");
+    else if (k === "pm") choose("pm", "نمط اللعب");
+    else if (k === "iap") choose("iap", "شراء داخل اللعبة");
+    else if (k === "ads") choose("ads", "الإعلانات");
+    else if (k === "ver") editText("ver", "رقم الإصدار", { placeholder: "مثال: 1.0.0" });
+    else if (k === "news") editText("news", "ما الجديد في هذا الإصدار", { multiline: true });
+    else if (k === "site") editText("site", "رابط الدعم أو الموقع", { type: "url", placeholder: "https://..." });
+    else if (k === "dl") { const v = await promptSheet({ title: "رابط ملف تحميل (ZIP / APK)", value: st.dl, type: "url", placeholder: "https://..." }); if (v != null) { st.dl = v.trim(); renderRows(); } }
+    else if (k === "key") { const v = await promptSheet({ title: "مفتاح ImgBB المجاني", value: getImgbbKey(), placeholder: "ألصق المفتاح هنا", hint: "اختياري: تُرفع صورك بجودتها الكاملة ويُحفظ الرابط فقط. يبقى المفتاح على جهازك." }); if (v != null) { try { v.trim() ? localStorage.setItem(IMGBB_LS, v.trim()) : localStorage.removeItem(IMGBB_LS); } catch { } renderRows(); toast(v.trim() ? "تم حفظ المفتاح" : "أُزيل المفتاح"); } }
+    else if (k === "pa") { const r = await actionSheet({ title: "معاينة الرابط تلقائيًا", items: [{ id: "1", label: "تعمل", sub: "الاسم والوصف والصورة", sel: st.auto }, { id: "0", label: "متوقفة", sel: !st.auto }] }); if (r) { st.auto = r.id === "1"; renderRows(); } }
+    else if (k === "src") {
+      const r = await actionSheet({ title: "مصدر اللعبة", items: [{ id: "url", label: "رابط https", sub: "لعبة مرفوعة على موقع", icon: "link", sel: st.mode === "url" && !!st.play }, { id: "files", label: "رفع ملفات", sub: "HTML أو ZIP أو عدة ملفات", icon: "file", sel: st.mode === "files" }] });
+      if (!r) return;
+      if (r.id === "url") { const v = await promptSheet({ title: "رابط اللعبة", value: st.play, type: "url", placeholder: "https://my-game.netlify.app" }); if (v == null) return; const u = safeUrl(v.trim()); if (!u) return toast("الرابط غير صالح (يبدأ بـ https://)"); st.mode = "url"; st.play = u; renderRows(); renderCard(); if (st.auto) linkPreview(u); }
+      else {
+        const fl = await pickAny(); if (!fl.length) return; toast("جارٍ قراءة الملفات...");
+        try { const z = await analyzePicked(fl); st.zip = z; st.mode = "files";
+          if (!$("#gName").value.trim() && z.name) $("#gName").value = z.name.slice(0, 60);
+          if (!$("#gDesc").value.trim() && z.desc) $("#gDesc").value = z.desc.slice(0, 800);
+          if (z.icon && !st.icon) { st.icon = z.icon; renderIcon(); }
+          renderRows(); renderCard(); toast("تم قراءة الملفات"); }
+        catch (er) { toast(er.message || "ملف غير صالح"); }
+      }
+    }
+  };
+  let tk = 0, meta = { img: "", logo: "", title: "", desc: "" };
+  const renderCard = () => {
+    const c = $("#pSrcCard");
+    if (st.mode === "files") {
+      const z = st.zip; if (!z && !g?.bundle) { c.innerHTML = ""; return; }
+      c.innerHTML = `<div class="plink"><div class="pfi">📦</div><div><b>${z ? z.count + " ملفًا" + (z.hasPwa ? " · PWA" : "") : "الملفات الحالية محفوظة"}</b><small>${z ? Math.round(z.size / 1024) + "KB · ستُفتح اللعبة داخل أمقزرنت برابط خاص" : "اختر «رفع ملفات» لاستبدالها"}</small></div></div>`;
+    } else if (st.play) {
+      c.innerHTML = `<div class="plink" id="pLink"><img alt="" src="${esc(meta.img || "")}"><div><b>${esc(meta.title || host(st.play))}</b><small>${esc(meta.desc || (st.auto ? "جارٍ جلب المعاينة..." : st.play))}</small></div><button type="button" class="btn soft sm" id="pUseCov">غلاف</button></div>`;
+      const u = $("#pUseCov"); if (u) u.onclick = () => { if (meta.img) { st.cover = meta.img; renderCover(); toast("تم اختيار صورة الموقع غلافًا"); } else toast("لا توجد صورة بعد"); };
+    } else c.innerHTML = "";
+  };
+  const linkPreview = async u => {
+    const my = ++tk; meta = { img: "", logo: "", title: "", desc: "" }; renderCard();
+    let m = {};
+    try { const r = await fetch("https://api.microlink.io/?url=" + encodeURIComponent(u)); const j = await r.json(); if (j.status === "success" && j.data) m = { title: j.data.title || "", desc: j.data.description || "", image: j.data.image?.url || "", logo: j.data.logo?.url || "" }; } catch { }
+    if (my !== tk) return;
+    const img = safeUrl(m.image) || ("https://image.thum.io/get/width/720/crop/405/" + u);
+    meta = { img, logo: safeUrl(m.logo), title: m.title || "", desc: m.desc || "لقطة تلقائية من الموقع" }; renderCard();
+    if (m.title && !$("#gName").value.trim()) $("#gName").value = m.title.slice(0, 60);
+    if (m.desc && !$("#gDesc").value.trim()) $("#gDesc").value = m.desc.slice(0, 800);
+    if (!st.cover) { st.cover = img; renderCover(); }
+    if (!st.icon && meta.logo) { st.icon = meta.logo; renderIcon(); }
+  };
   const renderCover = () => { const u = safeImg(st.cover); $("#pCov").classList.toggle("has", !!u); $("#pCovImg").src = u || ""; };
   const renderIcon = () => { const u = safeImg(st.icon); $("#pIc").classList.toggle("has", !!u); $("#pIcImg").src = u || ""; };
-  const renderChips = () => {
-    $("#pCats").innerHTML = Object.entries(CATS).map(([k, v]) => chip(k, v, st.cat === k)).join("");
-    $("#pAges").innerHTML = AGES.map(([k, v]) => chip(k, v, st.age === k)).join("");
-    $("#pType").innerHTML = chip("full", "نسخة كاملة", !st.beta) + chip("beta", "تجريبية (Beta)", st.beta) + chip("free", "مجانية", st.free) + chip("paid", "مدفوعة", !st.free);
-    $("#gBN").classList.toggle("hidden", !st.beta); $("#gPrice").classList.toggle("hidden", st.free);
-    $("#pGetP").textContent = st.free ? "تحميل" : ($("#gPrice").value ? $("#gPrice").value + " ر.س" : "مدفوعة");
-    $$("#pCats .chip").forEach(c => c.onclick = () => { st.cat = c.dataset.k; renderChips(); });
-    $$("#pAges .chip").forEach(c => c.onclick = () => { st.age = c.dataset.k; renderChips(); });
-    $$("#pType .chip").forEach(c => c.onclick = () => { const k = c.dataset.k; if (k === "full") st.beta = false; else if (k === "beta") st.beta = true; else st.free = k === "free"; renderChips(); });
-  };
   const renderShots = () => {
     $("#pShotsRow").innerHTML = st.shots.map((d, i) => `<div class="ps"><img src="${esc(d)}" alt=""><button type="button" class="x" data-x="${i}" aria-label="حذف">✕</button></div>`).join("") + (st.shots.length < 6 ? `<button type="button" class="ps add" id="pAddShot">＋<small>أضف صورة</small></button>` : "");
     $$("#pShotsRow [data-x]").forEach(b => b.onclick = () => { st.shots.splice(+b.dataset.x, 1); st.dirty = true; renderShots(); });
@@ -895,61 +954,27 @@ function gameForm(g) {
   };
   $("#pCov").onclick = async e => { if (e.target.closest("#pCovX")) { st.cover = ""; renderCover(); return; } const [f] = await pick(false); if (!f) return; try { st.cover = await smartImg(f, { w: 720, h: 405, fit: "cover", max: 70000 }); renderCover(); } catch (er) { toast(er.message); } };
   $("#pIc").onclick = async () => { const [f] = await pick(false); if (!f) return; try { st.icon = await smartImg(f, { w: 192, h: 192, fit: "cover", max: 30000 }); renderIcon(); } catch (er) { toast(er.message); } };
-  $("#gImgbbSave").onclick = () => { const k = $("#gImgbb").value.trim(); try { k ? localStorage.setItem(IMGBB_LS, k) : localStorage.removeItem(IMGBB_LS); } catch { } toast(k ? "تم حفظ مفتاح ImgBB، ستُرفع الصور بجودة كاملة" : "أُزيل المفتاح، ستُضغط الصور وتُحفظ كنص"); };
-  $("#gPrice").oninput = renderChips;
-  renderCover(); renderIcon(); renderChips(); renderShots();
+  renderCover(); renderIcon(); renderRows(); renderShots(); renderCard();
   if (g?.shotsN > 0) getDocs(collection(db, "games", g.id, "shots")).then(sn => { st.shots = sn.docs.map(d => d.data()).sort((a, b) => a.i - b.i).map(x => x.d).filter(safeImg); st.shotsReady = true; renderShots(); }).catch(() => { st.shotsReady = true; });
-
-  const setMode = m => { st.mode = m; $$("#pSrc button").forEach(b => b.classList.toggle("on", b.dataset.m === m)); $("#gUrlBox").classList.toggle("hidden", m !== "url"); $("#gZipBox").classList.toggle("hidden", m !== "zip"); };
-  $$("#pSrc button").forEach(b => b.onclick = () => setMode(b.dataset.m)); setMode(st.mode);
-  const zmsg = (t, bad) => { const m = $("#gZipMsg"); m.textContent = t; m.style.color = bad ? "var(--red)" : ""; };
-  $("#gZipBtn").onclick = () => $("#gZipIn").click();
-  $("#gZipIn").onchange = async ev => {
-    const f = ev.target.files[0]; if (!f) return; zmsg("جارٍ قراءة الملف...");
-    try {
-      const z = await analyzeZip(f); st.zip = z;
-      if (!$("#gName").value.trim() && z.name) $("#gName").value = z.name.slice(0, 60);
-      if (!$("#gDesc").value.trim() && z.desc) $("#gDesc").value = z.desc.slice(0, 800);
-      if (z.icon && !st.icon) { st.icon = z.icon; renderIcon(); }
-      zmsg("✓ " + f.name + " · " + z.count + " ملفًا · " + Math.round(z.size / 1024) + "KB" + (z.hasPwa ? " · اكتُشف PWA" : "") + (z.icon ? " · أُخذت الأيقونة تلقائيًا" : ""));
-    } catch (er) { st.zip = null; zmsg(er.message || "ملف غير صالح", true); }
-  };
-  let tk = 0, meta = { img: "", logo: "" };
-  const linkPreview = async u => {
-    const my = ++tk, box = $("#pLink"); box.classList.remove("hidden"); box.querySelector("b").textContent = "جارٍ جلب المعاينة..."; box.querySelector("small").textContent = "";
-    let m = {};
-    try { const r = await fetch("https://api.microlink.io/?url=" + encodeURIComponent(u)); const j = await r.json(); if (j.status === "success" && j.data) m = { title: j.data.title || "", desc: j.data.description || "", image: j.data.image?.url || "", logo: j.data.logo?.url || "" }; } catch { }
-    if (my !== tk) return;
-    const img = safeUrl(m.image) || ("https://image.thum.io/get/width/720/crop/405/" + u); meta = { img, logo: safeUrl(m.logo) };
-    box.querySelector("img").src = img; box.querySelector("b").textContent = m.title || new URL(u).hostname; box.querySelector("small").textContent = m.desc || "لقطة تلقائية من الموقع";
-    if ($("#pAuto").checked) {
-      if (m.title && !$("#gName").value.trim()) $("#gName").value = m.title.slice(0, 60);
-      if (m.desc && !$("#gDesc").value.trim()) $("#gDesc").value = m.desc.slice(0, 800);
-      if (!st.cover) { st.cover = img; renderCover(); }
-      if (!st.icon && meta.logo) { st.icon = meta.logo; renderIcon(); }
-    }
-  };
-  $("#pUseCov").onclick = () => { if (meta.img) { st.cover = meta.img; renderCover(); toast("تم اختيار صورة الموقع غلافًا"); } };
-  let tm; const onLink = () => { clearTimeout(tm); tm = setTimeout(() => { const u = safeUrl($("#gPlay").value.trim()); if (u) linkPreview(u); else $("#pLink").classList.add("hidden"); }, 600); };
-  $("#gPlay").addEventListener("input", onLink); $("#gPlay").addEventListener("change", onLink);
-  if (!g && $("#gPlay").value) onLink();
 
   $("#gSave").onclick = async () => {
     err("");
-    const name = $("#gName").value.trim(), desc = $("#gDesc").value.trim(), play = safeUrl($("#gPlay").value.trim()), price = st.free ? 0 : Math.max(0, Math.min(999, +$("#gPrice").value || 0));
-    const bad = !name ? "اكتب اسم اللعبة" : !desc ? "اكتب وصفًا للعبة" : (st.mode === "url" && !play) ? "رابط اللعبة غير صالح (يبدأ بـ https://)" : (st.mode === "zip" && !st.zip && !g?.bundle) ? "اختر ملف ZIP للعبة" : (!st.free && !(price > 0)) ? "اكتب سعر اللعبة" : !st.shotsReady ? "انتظر تحميل صور اللعبة" : null;
+    const name = $("#gName").value.trim(), desc = $("#gDesc").value.trim(), price = st.free ? 0 : Math.max(0, Math.min(999, +st.price || 0));
+    const hasSrc = st.mode === "url" ? !!safeUrl(st.play) : !!(st.zip || g?.bundle);
+    const bad = !name ? "اكتب اسم اللعبة" : !desc ? "اكتب وصفًا للعبة" : !hasSrc ? "اختر مصدر اللعبة: رابط أو ملفات" : (!st.free && !(price > 0)) ? "اكتب سعر اللعبة" : !st.shotsReady ? "انتظر تحميل صور اللعبة" : null;
     if (bad) return err(bad);
-    const d = { name, desc, category: st.cat, age: st.age, playUrl: st.mode === "url" ? play : "", imageUrl: "", downloadUrl: safeUrl($("#gDl").value.trim()), price, isBeta: st.beta, betaNotes: st.beta ? $("#gBN").value.trim() : "", cover: safeImg(st.cover), icon: safeImg(st.icon) };
+    const info = {}; Object.entries(st.info).forEach(([k, v]) => { if (v) info[k] = String(v).slice(0, 400); }); if (info.site && !safeUrl(info.site)) delete info.site;
+    const d = { name, desc, category: st.cat, age: st.age, playUrl: st.mode === "url" ? safeUrl(st.play) : "", imageUrl: "", downloadUrl: safeUrl(st.dl), price, isBeta: st.beta, betaNotes: st.beta ? st.bn : "", cover: safeImg(st.cover), icon: safeImg(st.icon), info };
     if (st.dirty || !g) d.shotsN = st.shots.length;
     let extra = {};
-    if (st.zip) extra = { bundle: { n: Math.ceil(st.zip.b64.length / CHUNK), size: st.zip.size, v: Date.now() } };
+    if (st.mode === "files" && st.zip) extra = { bundle: { n: Math.ceil(st.zip.b64.length / CHUNK), size: st.zip.size, v: Date.now() } };
     else if (st.mode === "url") extra = { bundle: null };
     const btn = $("#gSave"); btn.disabled = true; btn.textContent = "جارٍ النشر...";
     let gid = g?.id;
     try {
       if (g) await updateDoc(doc(db, "games", g.id), { ...d, ...extra, status: "pending", rejectReason: "" });
       else gid = (await addDoc(collection(db, "games"), { ...d, ...extra, devId: user.uid, devName: profile.name, status: "pending", downloads: 0, rejectReason: "", createdAt: serverTimestamp() })).id;
-      if (st.zip) {
+      if (st.mode === "files" && st.zip) {
         try { await putChunks(gid, st.zip.b64, g?.bundle?.n, (i, n) => { btn.textContent = "جارٍ حفظ الملف " + i + "/" + n; }); }
         catch (er) { if (!g) { try { await deleteDoc(doc(db, "games", gid)); } catch { } } throw er; }
       }
@@ -980,7 +1005,7 @@ async function loadSupport() {
       const l = s.docs.map(d => ({ id: d.id, ...d.data() })); window.__adm = Object.fromEntries(l.map(g => [g.id, g]));
       box.innerHTML = l.length ? l.map(g => `<div class="card"><div style="display:flex;gap:12px">${icon(g, 60)}<div style="flex:1;min-width:0"><b>${esc(g.name)}</b> <span class="badge ${esc(g.status)}">${STATUS[g.status]}</span><p>${esc(g.desc).slice(0, 140)}</p><p>${esc(g.devName)} · ${esc(CATS[g.category] || "")}</p><p dir="ltr" style="text-align:left;word-break:break-all">${esc(g.bundle ? "ملف ZIP محفوظ · " + Math.round((g.bundle.size || 0) / 1024) + "KB" : g.playUrl)}</p></div></div>
       <div class="acts-row"><button class="btn plain sm" data-v="${esc(g.id)}">فتح</button><button class="btn green sm" data-a="${esc(g.id)}">قبول</button><button class="btn red sm" data-r="${esc(g.id)}">رفض</button><button class="btn red sm" data-x="${esc(g.id)}">حذف</button></div></div>`).join("") : `<div class="empty">لا توجد ألعاب هنا.</div>`;
-      $$("[data-v]").forEach(b => b.onclick = () => { const gg = window.__adm[b.dataset.v], u = gg.bundle ? gameLink(gg) : safeUrl(gg.playUrl); u && window.open(u, "_blank", "noopener"); });
+      $$("[data-v]").forEach(b => b.onclick = () => { const gg = window.__adm[b.dataset.v], u = gg.bundle ? playLink(gg) : safeUrl(gg.playUrl); u && window.open(u, "_blank", "noopener"); });
       $$("[data-a]").forEach(b => b.onclick = async () => { await updateDoc(doc(db, "games", b.dataset.a), { status: "approved", rejectReason: "" }); { const g = window.__adm[b.dataset.a]; if (g) { sendNote(g.devId, "notice", "تم قبول لعبتك «" + g.name + "»", "لعبتك الآن منشورة في المتجر. بالتوفيق!"); logAct("قبول لعبة", g.name); } } toast("تم القبول"); loadSupport(); loadGames(); });
       $$("[data-r]").forEach(b => b.onclick = async () => { const r = prompt("سبب الرفض:"); if (r === null) return; await updateDoc(doc(db, "games", b.dataset.r), { status: "rejected", rejectReason: r }); { const g = window.__adm[b.dataset.r]; if (g) { sendNote(g.devId, "notice", "تم رفض لعبتك «" + g.name + "»", "السبب: " + r + "\nعدّل اللعبة وأعد إرسالها للمراجعة."); logAct("رفض لعبة", g.name, r); } } toast("تم الرفض"); loadSupport(); loadGames(); });
       $$("[data-x]").forEach(b => b.onclick = async () => { if (confirm("حذف اللعبة؟")) { await deleteDoc(doc(db, "games", b.dataset.x)); loadSupport(); loadGames(); } });
@@ -1203,7 +1228,7 @@ onAuthStateChanged(auth, async u => {
 
 /* ===== ألعاب ZIP والجلب من الرابط ===== */
 const ZIP_MAX = 3 * 1024 * 1024, UNZ_MAX = 15 * 1024 * 1024, CHUNK = 600000;
-const gameLink = g => location.origin + location.pathname + "?play=" + encodeURIComponent(g.id);
+const gameLink = g => location.origin + location.pathname + "?g=" + encodeURIComponent(g.id);
 const MIMES = { html: "text/html", htm: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json", webmanifest: "application/json", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", ico: "image/x-icon", mp3: "audio/mpeg", ogg: "audio/ogg", wav: "audio/wav", m4a: "audio/mp4", mp4: "video/mp4", webm: "video/webm", woff: "font/woff", woff2: "font/woff2", ttf: "font/ttf", otf: "font/otf", txt: "text/plain", wasm: "application/wasm", glb: "model/gltf-binary", gltf: "model/gltf+json" };
 const mimeOf = n => MIMES[(n.split(".").pop() || "").toLowerCase()] || "application/octet-stream";
 const b64enc = u8 => { let r = ""; for (let i = 0; i < u8.length; i += 0x8000) r += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(r); };
@@ -1246,7 +1271,9 @@ function resolveKey(files, from, ref, base) {
   const abs = q.startsWith("/"), parts = (abs ? [] : from.split("/").slice(0, -1)).concat(q.split("/")), out = [];
   for (const x of parts) { if (x === "..") out.pop(); else if (x && x !== ".") out.push(x); }
   const k = out.join("/");
-  if (k in files) return k; if (abs && base && (base + k) in files) return base + k; return null;
+  if (k in files) return k; if (abs && base && (base + k) in files) return base + k;
+  if (k) { const bn = k.split("/").pop().toLowerCase(), hits = Object.keys(files).filter(n => n.split("/").pop().toLowerCase() === bn); if (hits.length === 1) return hits[0]; }
+  return null;
 }
 async function smallIcon(u8, type) {
   const url = URL.createObjectURL(new Blob([u8], { type }));
@@ -1258,10 +1285,35 @@ async function smallIcon(u8, type) {
   } catch { } finally { URL.revokeObjectURL(url); }
   return "";
 }
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u8 => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], cd = [], names = Object.keys(files); let off = 0;
+  for (const name of names) {
+    const data = files[name], nb = enc.encode(name), crc = crc32(data), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nb.length, true);
+    parts.push(new Uint8Array(h.buffer), nb, data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nb.length, true); c.setUint32(42, off, true);
+    cd.push(new Uint8Array(c.buffer), nb); off += 30 + nb.length + data.length;
+  }
+  const cdSize = cd.reduce((a, x) => a + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, names.length, true); e.setUint16(10, names.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  const all = [...parts, ...cd, new Uint8Array(e.buffer)], out = new Uint8Array(all.reduce((a, x) => a + x.length, 0)); let p = 0; for (const x of all) { out.set(x, p); p += x.length; } return out;
+}
 async function analyzeZip(file) {
   if (file.size > ZIP_MAX) throw new Error("حجم الملف أكبر من 3 ميجابايت");
-  const bytes = new Uint8Array(await file.arrayBuffer()), files = await unzip(bytes), { entry, base } = findEntry(files);
-  if (!entry) throw new Error("لا يوجد ملف index.html داخل الـ ZIP");
+  return analyzeBytes(new Uint8Array(await file.arrayBuffer()), file.size);
+}
+async function analyzePicked(fl) {
+  if (fl.reduce((a, f) => a + f.size, 0) > ZIP_MAX) throw new Error("حجم الملفات أكبر من 3 ميجابايت");
+  if (fl.length === 1 && /\.zip$/i.test(fl[0].name)) return analyzeZip(fl[0]);
+  const files = {}; for (const f of fl) files[f.webkitRelativePath || f.name] = new Uint8Array(await f.arrayBuffer());
+  if (!Object.keys(files).some(n => /\.html?$/i.test(n))) throw new Error("أضف ملف HTML واحدًا على الأقل (index.html أو أي اسم)");
+  const z = makeZip(files); return analyzeBytes(z, z.length);
+}
+async function analyzeBytes(bytes, size) {
+  const files = await unzip(bytes), { entry, base } = findEntry(files);
+  if (!entry) throw new Error("لا يوجد ملف HTML بين الملفات (أضف index.html أو أي صفحة HTML)");
   const dom = new DOMParser().parseFromString(txtOf(files[entry]), "text/html");
   let name = (dom.querySelector("title")?.textContent || "").trim(), desc = dom.querySelector('meta[name="description"]')?.content || "", icons = [];
   let mk = resolveKey(files, entry, dom.querySelector('link[rel~="manifest"]')?.getAttribute("href"), base);
@@ -1270,12 +1322,12 @@ async function analyzeZip(file) {
   icons.sort((a, b) => b[0] - a[0]);
   dom.querySelectorAll('link[rel~="apple-touch-icon"],link[rel~="icon"]').forEach(l => { const k = resolveKey(files, entry, l.getAttribute("href"), base); if (k) icons.push([0, k]); });
   let icon = ""; for (const [, k] of icons) { icon = await smallIcon(files[k], mimeOf(k)); if (icon) break; }
-  return { b64: b64enc(bytes), size: file.size, name, desc, icon, count: Object.keys(files).length, hasPwa: !!mk };
+  return { b64: b64enc(bytes), size, name, desc, icon, count: Object.keys(files).length, hasPwa: !!mk };
 }
-const SHIM = '(function(){var F=window.__AMG_F||{};function k(u){if(typeof u!=="string"||/^(https?:|data:|blob:|\\/\\/|about:|javascript:)/i.test(u))return null;var p=u.split("#")[0].split("?")[0];try{p=decodeURIComponent(p)}catch(e){}var o=[];p.split("/").forEach(function(x){if(x===".."){o.pop()}else if(x&&x!==".")o.push(x)});return o.join("/")}function m(u){var q=k(u);return q&&F[q]?F[q]:u}var of=window.fetch;if(of)window.fetch=function(u,o){var q=typeof u==="string"?u:(u&&u.url);var d=k(q);if(d&&F[d])return of.call(window,F[d]);return of.apply(window,arguments)};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(a,u){arguments[1]=m(u);return xo.apply(this,arguments)};[HTMLImageElement,HTMLMediaElement,HTMLSourceElement,HTMLScriptElement].forEach(function(C){var d=Object.getOwnPropertyDescriptor(C.prototype,"src");if(d&&d.set)Object.defineProperty(C.prototype,"src",{get:d.get,set:function(v){d.set.call(this,m(v))},configurable:true})});var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==="src"&&typeof v==="string")v=m(v);return sa.call(this,n,v)};var A=window.Audio;window.Audio=function(s){var a=new A();if(s)a.src=m(s);return a};window.Audio.prototype=A.prototype;try{window.localStorage.getItem("x")}catch(e){var mk=function(){var d={};return{getItem:function(x){return x in d?d[x]:null},setItem:function(x,v){d[x]=String(v)},removeItem:function(x){delete d[x]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}};try{Object.defineProperty(window,"localStorage",{value:mk(),configurable:true});Object.defineProperty(window,"sessionStorage",{value:mk(),configurable:true})}catch(e2){}}})();';
+const SHIM = '(function(){var F=window.__AMG_F||{},B=window.__AMG_B||{};function k(u){if(typeof u!=="string"||/^(https?:|data:|blob:|\\/\\/|about:|javascript:)/i.test(u))return null;var p=u.split("#")[0].split("?")[0];try{p=decodeURIComponent(p)}catch(e){}var o=[];p.split("/").forEach(function(x){if(x===".."){o.pop()}else if(x&&x!==".")o.push(x)});return o.join("/")}function L(q){if(F[q])return F[q];var b=B[q.split("/").pop().toLowerCase()];return b&&F[b]?F[b]:null}function m(u){var q=k(u);if(!q)return u;return L(q)||u}var of=window.fetch;if(of)window.fetch=function(u,o){var q=typeof u==="string"?u:(u&&u.url);var d=k(q);var x=d&&L(d);if(x)return of.call(window,x);return of.apply(window,arguments)};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(a,u){arguments[1]=m(u);return xo.apply(this,arguments)};[HTMLImageElement,HTMLMediaElement,HTMLSourceElement,HTMLScriptElement].forEach(function(C){var d=Object.getOwnPropertyDescriptor(C.prototype,"src");if(d&&d.set)Object.defineProperty(C.prototype,"src",{get:d.get,set:function(v){d.set.call(this,m(v))},configurable:true})});var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==="src"&&typeof v==="string")v=m(v);return sa.call(this,n,v)};var A=window.Audio;window.Audio=function(s){var a=new A();if(s)a.src=m(s);return a};window.Audio.prototype=A.prototype;try{window.localStorage.getItem("x")}catch(e){var mk=function(){var d={};return{getItem:function(x){return x in d?d[x]:null},setItem:function(x,v){d[x]=String(v)},removeItem:function(x){delete d[x]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}};try{Object.defineProperty(window,"localStorage",{value:mk(),configurable:true});Object.defineProperty(window,"sessionStorage",{value:mk(),configurable:true})}catch(e2){}}})();';
 function buildDoc(files) {
   const { entry, base } = findEntry(files);
-  if (!entry) throw new Error("لا يوجد ملف index.html داخل الـ ZIP");
+  if (!entry) throw new Error("لا يوجد ملف HTML بين الملفات (أضف index.html أو أي صفحة HTML)");
   const durl = k => "data:" + mimeOf(k) + ";base64," + b64enc(files[k]), used = new Set([entry]), dom = new DOMParser().parseFromString(txtOf(files[entry]), "text/html");
   const css = (t, from) => t.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (m, q, u) => { const k = resolveKey(files, from, u, base); if (k) return 'url("' + durl(k) + '")'; return m; });
   dom.querySelectorAll('link[rel~="manifest"],link[rel~="icon"],link[rel~="apple-touch-icon"],link[rel~="serviceworker"]').forEach(l => l.remove());
@@ -1290,7 +1342,9 @@ function buildDoc(files) {
   late.forEach(sc => dom.body.appendChild(sc));
   dom.querySelectorAll("[src],[poster]").forEach(el => ["src", "poster"].forEach(a => { const v = el.getAttribute(a); if (v == null) return; const k = resolveKey(files, entry, v, base); if (k) el.setAttribute(a, durl(k)); }));
   const F = {}; Object.keys(files).forEach(k => { if (k.startsWith(base) && !used.has(k)) F[k.slice(base.length)] = durl(k); });
-  const shim = dom.createElement("script"); shim.textContent = "window.__AMG_F=" + JSON.stringify(F).replace(/</g, "\\u003c") + ";" + SHIM;
+  const cnt = {}; Object.keys(F).forEach(k => { const b = k.split("/").pop().toLowerCase(); cnt[b] = (cnt[b] || 0) + 1; });
+  const Bm = {}; Object.keys(F).forEach(k => { const b = k.split("/").pop().toLowerCase(); if (cnt[b] === 1) Bm[b] = k; });
+  const shim = dom.createElement("script"); shim.textContent = "window.__AMG_F=" + JSON.stringify(F).replace(/</g, "\\u003c") + ";window.__AMG_B=" + JSON.stringify(Bm).replace(/</g, "\\u003c") + ";" + SHIM;
   dom.head.insertBefore(shim, dom.head.firstChild);
   return "<!DOCTYPE html>" + dom.documentElement.outerHTML;
 }
@@ -1313,10 +1367,73 @@ async function putChunks(id, b64, oldN, prog) {
   return n;
 }
 
+/* ===== قوائم منزلقة (مثل آيفون) داخل التطبيق ===== */
+const ICO = {
+  x: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  play: '<svg class="ic" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></svg>',
+  open: '<svg class="ic" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  install: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>',
+  share: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg>',
+  link: '<svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  file: '<svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5"/></svg>',
+  store: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v10h16V9M4 9h16M9 19v-5h6v5"/></svg>'
+};
+function actionSheet(o) {
+  return new Promise(res => {
+    const bg = document.createElement("div"); bg.className = "as-bg";
+    bg.innerHTML = `<div class="as-box">${o.title ? `<div class="as-title">${esc(o.title)}</div>` : ""}${o.items.map((it, i) => `<button type="button" class="as-pill ${it.sel ? "sel" : ""} ${it.danger ? "danger" : ""}" data-i="${i}">${it.icon ? `<span class="ai">${ICO[it.icon] || ""}</span>` : ""}<span class="al">${esc(it.label)}</span>${it.sub ? `<small>${esc(it.sub)}</small>` : ""}${it.sel ? '<span class="ck">✓</span>' : ""}</button>`).join("")}<button type="button" class="as-pill cancel" data-i="-1"><span class="ai">${ICO.x}</span><span class="al">${esc(o.cancel || "إلغاء")}</span></button></div>`;
+    $("#app").appendChild(bg); requestAnimationFrame(() => bg.classList.add("on"));
+    let done = false; const close = v => { if (done) return; done = true; bg.classList.remove("on"); setTimeout(() => bg.remove(), 420); res(v); };
+    bg.onclick = e => { const b = e.target.closest(".as-pill"); if (b) { const i = +b.dataset.i; close(i < 0 ? null : o.items[i]); } else if (e.target === bg) close(null); };
+    const box = bg.querySelector(".as-box"); let y0 = null, dy = 0;
+    box.addEventListener("touchstart", e => { if (box.scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener("touchmove", e => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); box.style.transition = "none"; box.style.transform = `translateY(${dy}px)`; }, { passive: true });
+    box.addEventListener("touchend", () => { if (y0 == null) return; box.style.transition = ""; box.style.transform = ""; if (dy > 90) close(null); y0 = null; dy = 0; });
+  });
+}
+function promptSheet(o) {
+  return new Promise(res => {
+    const bg = document.createElement("div"); bg.className = "as-bg";
+    const tag = o.multiline ? "textarea" : "input";
+    bg.innerHTML = `<div class="as-box">${o.title ? `<div class="as-title">${esc(o.title)}</div>` : ""}<${tag} class="as-inp" ${o.multiline ? "" : `type="${o.type || "text"}" inputmode="${o.type === "number" ? "decimal" : "text"}"`} ${o.type === "url" ? 'dir="ltr"' : ""} maxlength="${o.multiline ? 400 : 200}" placeholder="${esc(o.placeholder || "")}">${o.multiline ? esc(o.value || "") : ""}</${tag}>${o.hint ? `<div class="as-hint">${esc(o.hint)}</div>` : ""}<button type="button" class="as-pill primary" data-a="ok"><span class="al">حفظ</span></button><button type="button" class="as-pill cancel" data-a="no"><span class="ai">${ICO.x}</span><span class="al">إلغاء</span></button></div>`;
+    $("#app").appendChild(bg); const inp = bg.querySelector(".as-inp"); if (!o.multiline) inp.value = o.value ?? ""; requestAnimationFrame(() => { bg.classList.add("on"); setTimeout(() => inp.focus(), 250); });
+    let done = false; const close = v => { if (done) return; done = true; bg.classList.remove("on"); setTimeout(() => bg.remove(), 420); res(v); };
+    bg.onclick = e => { const b = e.target.closest(".as-pill"); if (b) close(b.dataset.a === "ok" ? inp.value : null); else if (e.target === bg) close(null); };
+    inp.addEventListener("keydown", e => { if (e.key === "Enter" && !o.multiline) close(inp.value); });
+  });
+}
+const playLink = g => location.origin + location.pathname + "?play=" + encodeURIComponent(g.id);
+async function shareGame(g) {
+  const u = gameLink(g);
+  try { if (navigator.share) await navigator.share({ title: g.name, text: "العب «" + g.name + "» على أمقزرنت", url: u }); else { await navigator.clipboard.writeText(u); toast("نُسخ رابط اللعبة"); } } catch { }
+}
+async function openGameMenu(g) {
+  const r = await actionSheet({ title: g.name, items: [
+    { id: "in", label: "العب داخل أمقزرنت", sub: "ضمن المتجر", icon: "play" },
+    { id: "out", label: "فتح خارج المتجر", sub: "نافذة مستقلة", icon: "open" },
+    { id: "inst", label: "تثبيت كتطبيق", sub: isStandalone() ? "مثبّتة" : "", icon: "install" },
+    { id: "share", label: "مشاركة رابط اللعبة", sub: "معاينة داخل المتجر", icon: "share" }
+  ] });
+  if (!r) return;
+  if (r.id === "in") { playOpen = true; mountPlayer(g); }
+  else if (r.id === "out") { const u = g.bundle ? playLink(g) : safeUrl(g.playUrl); if (u) window.open(u, "_blank", "noopener"); else toast("رابط غير صالح"); }
+  else if (r.id === "inst") startInstall(g);
+  else shareGame(g);
+}
+
 /* ===== معرض صور اللعبة ===== */
 const _op5 = openProd;
 openProd = async function (id) {
-  await _op5(id); const g = all().find(x => x.id === id), h = $("#pGal"); if (!g || !h || !(g.shotsN > 0) || h.querySelector(".pshots")) return;
+  await _op5(id); const g = all().find(x => x.id === id), h = $("#pGal"); if (!g || !h) return;
+  if (!h.querySelector(".pinfo")) {
+    const I = g.info || {}, rows = [["اللغة", I.lang], ["الأجهزة", I.plat], ["نمط اللعب", I.play], ["شراء داخل اللعبة", I.iap], ["الإعلانات", I.ads], ["الإصدار", I.ver], ["الحجم", g.bundle ? Math.max(1, Math.round((g.bundle.size || 0) / 1024)) + " KB" : ""]].filter(x => x[1]);
+    let html = ""; if (rows.length) html += `<div class="sh"><h2>معلومات</h2></div><div class="group">${rows.map(r => `<div class="irow"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("")}</div>`;
+    if (g.betaNotes) html += `<div class="sh"><h2>ملاحظات التجربة</h2></div><div class="desc">${esc(g.betaNotes)}</div>`;
+    if (I.news) html += `<div class="sh"><h2>ما الجديد</h2></div><div class="desc">${esc(I.news)}</div>`;
+    const site = safeUrl(I.site); if (site) html += `<div class="pad" style="margin-top:10px"><a class="btn soft" href="${esc(site)}" target="_blank" rel="noopener">الدعم والموقع</a></div>`;
+    if (html) h.insertAdjacentHTML("beforeend", `<div class="pinfo">${html}</div>`);
+  }
+  if (!(g.shotsN > 0) || h.querySelector(".pshots")) return;
   try { const sn = await getDocs(collection(db, "games", g.id, "shots")), l = sn.docs.map(d => d.data()).sort((a, b) => a.i - b.i).filter(x => safeImg(x.d)); if (l.length && !h.querySelector(".pshots")) h.insertAdjacentHTML("beforeend", `<div class="pshots ro">${l.map(x => `<img src="${esc(x.d)}" alt="" loading="lazy">`).join("")}</div>`); } catch { }
 };
 
@@ -1467,7 +1584,7 @@ document.addEventListener("click", e => {
 }, true);
 
 /* ===== تثبيت أي لعبة كتطبيق (PWA) بنقرتين دون قائمة المتصفح ===== */
-const PLAY = new URLSearchParams(location.search).get("play");
+const PLAY = new URLSearchParams(location.search).get("play"), GP = new URLSearchParams(location.search).get("g");
 const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 async function makeIcon(g, size) {
@@ -1477,6 +1594,23 @@ async function makeIcon(g, size) {
   if (u) { try { const im = await new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = rej; setTimeout(rej, 4000); i.src = u; }); const k = Math.max(size / im.width, size / im.height); x.drawImage(im, (size - im.width * k) / 2, (size - im.height * k) / 2, im.width * k, im.height * k); ok = true; } catch { } }
   if (!ok) { x.fillStyle = "#fff"; x.font = `700 ${size * .5}px Amiri, Cairo, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText([...g.name][0] || "؟", size / 2, size * .54); }
   try { return c.toDataURL("image/png"); } catch { return null; }
+}
+
+async function preparePwa(g) {
+  if (!("serviceWorker" in navigator) || !("caches" in window) || !/^https?:$/.test(location.protocol)) return;
+  try {
+    document.title = g.name;
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) await new Promise(r => { navigator.serviceWorker.addEventListener("controllerchange", r, { once: true }); setTimeout(r, 2500); });
+    const cache = await caches.open("amg-pwa"), base = new URL("__pwa/" + encodeURIComponent(g.id) + "/", location.href);
+    const png = async (size, name) => { const d = await makeIcon(g, size); if (!d) return; await cache.put(new URL(name, base), new Response(await (await fetch(d)).blob(), { headers: { "Content-Type": "image/png" } })); };
+    await png(180, "i180.png"); await png(192, "i192.png"); await png(512, "i512.png");
+    const idUrl = location.origin + location.pathname + "?play=" + encodeURIComponent(g.id), ic = n => new URL(n, base).href;
+    const mf = { name: g.name, short_name: g.name.slice(0, 14), id: idUrl, start_url: idUrl, scope: new URL("./", location.href).href, display: "standalone", orientation: "any", lang: "ar", dir: "rtl", background_color: "#14100b", theme_color: "#14100b", icons: [{ src: ic("i192.png"), sizes: "192x192", type: "image/png", purpose: "any" }, { src: ic("i512.png"), sizes: "512x512", type: "image/png", purpose: "any" }, { src: ic("i512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" }] };
+    await cache.put(new URL("manifest.json", base), new Response(JSON.stringify(mf), { headers: { "Content-Type": "application/manifest+json" } }));
+    let l = document.querySelector('link[rel="manifest"]'); if (l) l.remove(); l = document.createElement("link"); l.rel = "manifest"; l.href = ic("manifest.json"); document.head.appendChild(l);
+    const a = document.querySelector('link[rel="apple-touch-icon"]'); if (a) a.href = ic("i180.png");
+  } catch (e) { console.warn("PWA", e); }
 }
 async function startInstall(g) {
   toast("جارٍ تجهيز التطبيق...");
@@ -1519,6 +1653,7 @@ function mountPlayer(g) {
     loadBundleDoc(g).then(h => { nf.srcdoc = h; setTimeout(() => p.querySelector("#pLoad")?.classList.add("off"), 1500); }).catch(er => { const sm = p.querySelector("#pLoad small"); if (sm) sm.textContent = er.message || "تعذّر تحميل اللعبة"; p.querySelector("#pLoad .spin")?.remove(); });
   } else { fr.src = src; setTimeout(() => p.querySelector("#pLoad")?.classList.add("off"), 2200); }
   const ib = p.querySelector("#pbInst"); if (ib) ib.onclick = () => doInstall(g);
+  if (!installed) preparePwa(g);
   if (!installed && new URLSearchParams(location.search).get("install")) {
     const c = document.createElement("div"); c.className = "pinst"; c.id = "pinInst";
     c.innerHTML = `${icon(g, 52)}<div class="t"><b>ثبّت ${esc(g.name)}</b><span>أيقونة على شاشتك الرئيسية تفتحها كتطبيق</span></div><button class="get big" id="pinGo">تثبيت</button><button class="x" id="pinX" aria-label="إغلاق">✕</button>`;
@@ -1526,7 +1661,10 @@ function mountPlayer(g) {
   }
 }
 if (PLAY) { $("#splash")?.remove(); document.body.classList.add("settled"); openPlayer(PLAY, false); }
-const _lg3 = loadGames; loadGames = async function () { await _lg3(); if (PLAY) { if (!all().find(x => x.id === PLAY) && db) { try { const d = await getDoc(doc(db, "games", PLAY)); if (d.exists()) games.push({ id: d.id, ...d.data() }); } catch { } } openPlayer(PLAY, true); } };
+if (GP && !PLAY) { $("#splash")?.remove(); document.body.classList.add("settled"); }
+let _gOpened = false;
+const _lg3 = loadGames; loadGames = async function () { await _lg3(); if (PLAY) { if (!all().find(x => x.id === PLAY) && db) { try { const d = await getDoc(doc(db, "games", PLAY)); if (d.exists()) games.push({ id: d.id, ...d.data() }); } catch { } } openPlayer(PLAY, true); }
+  if (GP && !PLAY && !_gOpened) { _gOpened = true; if (!all().find(x => x.id === GP) && db) { try { const d = await getDoc(doc(db, "games", GP)); if (d.exists()) games.push({ id: d.id, ...d.data() }); } catch { } } if (all().find(x => x.id === GP)) setTimeout(() => openProd(GP), 300); else toast("اللعبة غير متاحة"); } };
 
 
 /* ===== لوحة المالك والإشعارات والصيانة والإيقاف ===== */
@@ -1767,7 +1905,7 @@ function openBloom(el, px, py) {
     const g = all().find(x => x.id === el.dataset.g) || window.__adm?.[el.dataset.g]; if (!g) return; title = g.name; const cn = CATS[g.category] || "هذا النوع";
     items = [["view", "عرض", () => openProd(g.id)],
       ["save", library[g.id] ? "في مكتبتي" : "حفظ", async () => { if (library[g.id]) return toast("اللعبة في مكتبتك"); if (g.price > 0) return openProd(g.id); await addLib(g); toast("أُضيفت إلى مكتبتك"); }],
-      ["share", "مشاركة", async () => { const u = g.bundle || safeUrl(g.playUrl) ? gameLink(g) : location.href; try { navigator.share ? await navigator.share({ title: g.name, url: u }) : (await navigator.clipboard.writeText(u), toast("نُسخ الرابط")); } catch { } }],
+      ["share", "مشاركة", () => shareGame(g)],
       ["less", "أقل من هذا", () => { prefs.less[g.category] = (prefs.less[g.category] || 0) + 1; savePrefs(); toast("سنعرض لك أقل من «" + cn + "»"); renderAll(); }],
       ["mute", "تجاهل النوع", () => { if (!prefs.mute.includes(g.category)) prefs.mute.push(g.category); savePrefs(); toast("لن تظهر ألعاب «" + cn + "»"); renderAll(); }, 1],
       ["hide", "إخفاء", () => { prefs.hide.push(g.id); savePrefs(); toast("أُخفيت اللعبة"); renderAll(); }, 1]];
